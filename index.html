@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>민가이버의 피클 실전 팁 노트</title>
+<meta name="description" content="코딩 몰라도, 말 한마디로. 피클(AI 비서)을 실전에서 써 먹은 팁을 매일 한 편씩 쌓는 노트입니다.">
+<meta property="og:title" content="민가이버의 피클 실전 팁 노트">
+<meta property="og:description" content="코딩 몰라도, 말 한마디로. 피클을 실전에서 써 먹은 팁을 매일 한 편씩 쌓는 노트입니다.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥒</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand">Pickle Tips <span class="dot">·</span> 매일 한 편</p>
+    <h1 class="site-title"><a href="index.html">🥒 민가이버의 피클 실전 팁 노트</a></h1>
+    <p class="site-desc">코딩 몰라도, 말 한마디로. 직접 써 보고 남은 피클 활용 팁을 하루에 한 편씩 쌓아 둡니다.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="intro">
+    <p>AI 비서 <strong>피클</strong>을 한 달 남짓 실제 업무와 살림에 굴려 보면서 알게 된 것들을 정리한 노트입니다.</p>
+    <p>거창한 이론은 없습니다. <strong>“이런 걸 시켜 봤더니 이렇게 됐다”</strong> 수준의, 오늘 바로 따라 해 볼 수 있는 이야기만 담습니다. 하루 한 편씩 하나씩 늘어납니다.</p>
+  </section>
+
+  <div class="section-label">
+    <h2>글 목록</h2>
+    <span class="count" id="post-count"></span>
+  </div>
+
+  <ul class="post-list">
+<!-- POSTS:START -->
+    <li>
+      <a class="card" href="posts/2026-12-11-title-only-writing.html">
+        <div class="card-meta">
+          <span class="chip">글쓰기</span>
+          <time datetime="2026-12-11">2026년 12월 11일</time>
+        </div>
+        <h3>제목(키워드)만 던져 주면 내용은 피클이 알아서 써 줘요</h3>
+        <p>공지·보고서·이메일 초안까지, 한 줄만 던지면 끝. 이 블로그의 첫 글도 그렇게 시작했습니다.</p>
+        <span class="more">읽기 →</span>
+      </a>
+    </li>
+<!-- POSTS:END -->
+  </ul>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>이 노트는 피클과 함께 매일 한 편씩 쓰고 있습니다. 🥒</p>
+    <p>글은 직접 써 보고 남긴 기록이며, 개인정보는 넣지 않습니다.</p>
+  </div>
+</footer>
+
+<script>
+  // 글 개수를 자동으로 세어 표시 (새 글을 추가해도 그대로 동작)
+  document.addEventListener('DOMContentLoaded', function () {
+    var n = document.querySelectorAll('.post-list > li').length;
+    var el = document.getElementById('post-count');
+    if (el) el.textContent = '모두 ' + n + '편';
+  });
+</script>
+
+</body>
+</html>

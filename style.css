@@ -219,7 +219,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   font-size: 1.02rem;
 }
 
-.prose > * { margin-top: 0; }
+.prose > * { margin-top: 0; margin-bottom: 0; }
 .prose > * + * { margin-top: 1.15em; }
 
 .prose h2 {
@@ -237,8 +237,6 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   letter-spacing: -0.02em;
   color: var(--accent-strong);
 }
-
-.prose p { margin: 0; }
 
 .prose ul, .prose ol { padding-left: 1.25em; }
 .prose li + li { margin-top: 8px; }

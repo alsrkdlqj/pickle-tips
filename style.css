@@ -11,6 +11,7 @@
   --accent-strong: #24603e;
   --accent-soft: #eaf3ec;
   --code-bg: #f4f1e8;
+  --on-accent: #ffffff;
   --mark: #fff3c4;
   --shadow: 0 1px 2px rgba(20, 30, 25, .05), 0 12px 32px -18px rgba(20, 30, 25, .35);
   --radius: 16px;
@@ -29,6 +30,7 @@
     --accent-strong: #a9e3bb;
     --accent-soft: #1e2a21;
     --code-bg: #20261e;
+    --on-accent: #0d1a12;
     --mark: #4a4416;
     --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 32px -18px rgba(0, 0, 0, .8);
   }
@@ -321,8 +323,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 
 .btn:hover { border-color: var(--accent); color: var(--accent-strong); text-decoration: none; }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn.primary:hover { background: var(--accent-strong); color: #fff; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { background: var(--accent-strong); color: var(--on-accent); }
 
 /* ── 바닥글 ───────────────────────────────── */
 .site-footer {

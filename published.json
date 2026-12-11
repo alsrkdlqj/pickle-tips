@@ -41,6 +41,18 @@
   },
   "published": [
     {
+      "no": 2,
+      "tipId": "m_1796918286970",
+      "date": "2026-12-12",
+      "slug": "just-say-it-first",
+      "title": "\"이런 것도 될까?\" 싶어도 일단 말만 던져 보세요",
+      "subtitle": "안 될 것 같아 포기하기 전에 피클에게 먼저 물어보기",
+      "category": "시작하기",
+      "summary": "혼자 미리 접지 말고, 말 한 번 던져 보는 것에서 시작합니다.",
+      "path": "posts/2026-12-12-just-say-it-first.html",
+      "url": "https://alsrkdlqj.github.io/pickle-tips/posts/2026-12-12-just-say-it-first.html"
+    },
+    {
       "no": 1,
       "tipId": "m_1796918777308",
       "date": "2026-12-11",
@@ -54,15 +66,6 @@
     }
   ],
   "queue": [
-    {
-      "tipId": "m_1796918286970",
-      "slug": "just-say-it-first",
-      "title": "\"이런 것도 될까?\" 싶어도 일단 말만 던져 보세요",
-      "subtitle": "안 될 것 같아 포기하기 전에 피클에게 먼저 물어보기",
-      "category": "시작하기",
-      "summary": "혼자 미리 접지 말고, 말 한 번 던져 보는 것에서 시작합니다.",
-      "notes": "가족 사례가 드러나는 표현은 \"어르신\"으로 일반화한다."
-    },
     {
       "tipId": "s_photo_auto_tip",
       "slug": "photo-to-calendar",

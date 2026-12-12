@@ -41,6 +41,18 @@
   },
   "published": [
     {
+      "no": 3,
+      "tipId": "s_photo_auto_tip",
+      "date": "2026-12-13",
+      "slug": "photo-to-calendar",
+      "title": "공문·영수증 사진만 던져 일정·서류 처리하기",
+      "subtitle": "타자 칠 필요 없이 사진 한 장으로 끝내기",
+      "category": "업무",
+      "summary": "안내문·공문·영수증을 사진으로 올리면 일정 등록부터 서류 초안까지 정리됩니다.",
+      "path": "posts/2026-12-13-photo-to-calendar.html",
+      "url": "https://alsrkdlqj.github.io/pickle-tips/posts/2026-12-13-photo-to-calendar.html"
+    },
+    {
       "no": 2,
       "tipId": "m_1796918286970",
       "date": "2026-12-12",
@@ -66,15 +78,6 @@
     }
   ],
   "queue": [
-    {
-      "tipId": "s_photo_auto_tip",
-      "slug": "photo-to-calendar",
-      "title": "공문·영수증 사진만 던져 일정·서류 처리하기",
-      "subtitle": "타자 칠 필요 없이 사진 한 장으로 끝내기",
-      "category": "업무",
-      "summary": "안내문·공문·영수증을 사진으로 올리면 일정 등록부터 서류 초안까지 정리됩니다.",
-      "notes": "사진 예시는 이름·연락처·기관 정보가 보이지 않는지 확인한 뒤 사용한다."
-    },
     {
       "tipId": "s_schedule_brief_tip",
       "slug": "reminders-and-briefing",

@@ -41,6 +41,18 @@
   },
   "published": [
     {
+      "no": 4,
+      "tipId": "s_schedule_brief_tip",
+      "date": "2026-12-14",
+      "slug": "reminders-and-briefing",
+      "title": "기한 알림·배송 추적·맞춤 아침 브리핑 맡기기",
+      "subtitle": "깜빡하기 전에 피클이 먼저 말 걸게 하기",
+      "category": "자동화",
+      "summary": "리마인드, 배송 추적, 아침 브리핑까지 정해진 시각에 먼저 챙겨 줍니다.",
+      "path": "posts/2026-12-14-reminders-and-briefing.html",
+      "url": "https://alsrkdlqj.github.io/pickle-tips/posts/2026-12-14-reminders-and-briefing.html"
+    },
+    {
       "no": 3,
       "tipId": "s_photo_auto_tip",
       "date": "2026-12-13",
@@ -78,15 +90,6 @@
     }
   ],
   "queue": [
-    {
-      "tipId": "s_schedule_brief_tip",
-      "slug": "reminders-and-briefing",
-      "title": "기한 알림·배송 추적·맞춤 아침 브리핑 맡기기",
-      "subtitle": "깜빡하기 전에 피클이 먼저 말 걸게 하기",
-      "category": "자동화",
-      "summary": "리마인드, 배송 추적, 아침 브리핑까지 정해진 시각에 먼저 챙겨 줍니다.",
-      "notes": "특정 종목명은 \"관심 종목\"으로 일반화한다."
-    },
     {
       "tipId": "s_1796804362237_rw5w",
       "slug": "side-button-voice",

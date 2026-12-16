@@ -41,6 +41,18 @@
   },
   "published": [
     {
+      "no": 5,
+      "tipId": "s_1796804362237_rw5w",
+      "date": "2026-12-17",
+      "slug": "side-button-voice",
+      "title": "갤럭시 측면 버튼 한 번으로 피클 음성 모드 열기",
+      "subtitle": "삼성 갤럭시 기준 · 1분 설정",
+      "category": "설정",
+      "summary": "기본 디지털 어시스턴트를 피클로 바꾸면 측면 버튼 길게 누르기로 바로 대화합니다.",
+      "path": "posts/2026-12-17-side-button-voice.html",
+      "url": "https://alsrkdlqj.github.io/pickle-tips/posts/2026-12-17-side-button-voice.html"
+    },
+    {
       "no": 4,
       "tipId": "s_schedule_brief_tip",
       "date": "2026-12-14",
@@ -90,15 +102,6 @@
     }
   ],
   "queue": [
-    {
-      "tipId": "s_1796804362237_rw5w",
-      "slug": "side-button-voice",
-      "title": "갤럭시 측면 버튼 한 번으로 피클 음성 모드 열기",
-      "subtitle": "삼성 갤럭시 기준 · 1분 설정",
-      "category": "설정",
-      "summary": "기본 디지털 어시스턴트를 피클로 바꾸면 측면 버튼 길게 누르기로 바로 대화합니다.",
-      "notes": "메뉴 경로는 One UI 버전에 따라 다를 수 있다는 한 줄을 덧붙인다."
-    },
     {
       "tipId": "m_1796916550452",
       "slug": "first-mini-app",

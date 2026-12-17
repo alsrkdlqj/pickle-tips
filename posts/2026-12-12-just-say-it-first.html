@@ -3,6 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf9f4">
+<script>
+  // 저장된 테마를 화면이 그려지기 전에 적용해 깜빡임을 줄입니다.
+  (function () {
+    try {
+      var saved = localStorage.getItem('pickle-tips-theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = (saved === 'light' || saved === 'dark') ? saved : (dark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (err) {}
+  })();
+</script>
+<style>
+  /* 스타일시트를 읽기 전 흰 화면이 번쩍이지 않도록 배경색만 먼저 칠합니다. */
+  html { background: #fbf9f4; }
+  html[data-theme="dark"] { background: #101310; }
+</style>
 <title>&quot;이런 것도 될까?&quot; 싶어도 일단 말만 던져 보세요 · 민가이버의 피클 실전 팁 노트</title>
 <meta name="description" content="혼자 미리 접지 말고, 말 한 번 던져 보는 것에서 시작합니다.">
 <meta property="og:title" content="&quot;이런 것도 될까?&quot; 싶어도 일단 말만 던져 보세요">
@@ -13,10 +31,16 @@
 </head>
 <body>
 
-<header class="site-header">
+<header class="site-header site-header--compact">
   <div class="wrap">
-    <p class="brand"><a href="../index.html" style="color:inherit">Pickle Tips</a> <span class="dot">·</span> 2편</p>
-    <p class="site-desc"><a href="../index.html" style="color:inherit">🥒 민가이버의 피클 실전 팁 노트</a></p>
+    <div class="header-row">
+      <p class="brand"><a href="../index.html">Pickle Tips</a> <span class="dot">·</span> 2편</p>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 바꾸기">
+        <span class="theme-toggle__icon" aria-hidden="true">🖥</span>
+        <span class="theme-toggle__label">시스템</span>
+      </button>
+    </div>
+    <p class="site-desc"><a href="../index.html">🥒 민가이버의 피클 실전 팁 노트</a></p>
   </div>
 </header>
 
@@ -80,6 +104,8 @@
     <p>피클(AI 비서)을 직접 써 보며 남긴 기록입니다. 개인정보는 담지 않습니다.</p>
   </div>
 </footer>
+
+<script src="../assets/js/site.js" defer></script>
 
 </body>
 </html>

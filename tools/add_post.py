@@ -7,24 +7,30 @@
   3) published.json 의 queue 에서 해당 tipId 를 빼고 published 맨 앞에 기록한다.
 
 사용 예
-  python3 tools/add_post.py \
-    --tip-id m_1796918286970 \
-    --slug just-say-it-first \
-    --title '"이런 것도 될까?" 싶어도 일단 말만 던져 보세요' \
-    --subtitle '안 될 것 같아 포기하기 전에 피클에게 먼저 물어보기' \
-    --category 시작하기 \
-    --summary '혼자 미리 접지 말고, 말 한 번 던져 보는 것에서 시작합니다.' \
+  python3 tools/add_post.py \\
+    --tip-id m_1796918286970 \\
+    --slug just-say-it-first \\
+    --title '"이런 것도 될까?" 싶어도 일단 말만 던져 보세요' \\
+    --subtitle '안 될 것 같아 포기하기 전에 피클에게 먼저 물어보기' \\
+    --category 시작하기 \\
+    --summary '혼자 미리 접지 말고, 말 한 번 던져 보는 것에서 시작합니다.' \\
     --body /tmp/body.html
 
   --date 를 주지 않으면 Asia/Seoul 기준 오늘 날짜를 쓴다.
   --dry-run 을 주면 파일을 쓰지 않고 결과만 보여 준다.
+
+  선택 사항 (없어도 그대로 동작한다)
+    --keywords '측면 버튼 빅스비 음성'   목록 검색에만 쓰이는 보조 키워드
+    --tags '갤럭시,음성'                목록의 태그 필터 칩 (쉼표 구분)
+
+  만드는 글 페이지에는 목차(TOC)·다크모드·읽기 진행률을 담당하는
+  assets/js/site.js 가 함께 들어간다.
 """
 
 import argparse
 import datetime
 import html
 import json
-import re
 import sys
 import zoneinfo
 from pathlib import Path
@@ -41,6 +47,24 @@ PAGE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf9f4">
+<script>
+  // 저장된 테마를 화면이 그려지기 전에 적용해 깜빡임을 줄입니다.
+  (function () {{
+    try {{
+      var saved = localStorage.getItem('pickle-tips-theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = (saved === 'light' || saved === 'dark') ? saved : (dark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    }} catch (err) {{}}
+  }})();
+</script>
+<style>
+  /* 스타일시트를 읽기 전 흰 화면이 번쩍이지 않도록 배경색만 먼저 칠합니다. */
+  html {{ background: #fbf9f4; }}
+  html[data-theme="dark"] {{ background: #101310; }}
+</style>
 <title>{title} · 민가이버의 피클 실전 팁 노트</title>
 <meta name="description" content="{summary}">
 <meta property="og:title" content="{title}">
@@ -51,10 +75,16 @@ PAGE = """<!doctype html>
 </head>
 <body>
 
-<header class="site-header">
+<header class="site-header site-header--compact">
   <div class="wrap">
-    <p class="brand"><a href="../index.html" style="color:inherit">Pickle Tips</a> <span class="dot">·</span> {no}편</p>
-    <p class="site-desc"><a href="../index.html" style="color:inherit">🥒 민가이버의 피클 실전 팁 노트</a></p>
+    <div class="header-row">
+      <p class="brand"><a href="../index.html">Pickle Tips</a> <span class="dot">·</span> {no}편</p>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 바꾸기">
+        <span class="theme-toggle__icon" aria-hidden="true">🖥</span>
+        <span class="theme-toggle__label">시스템</span>
+      </button>
+    </div>
+    <p class="site-desc"><a href="../index.html">🥒 민가이버의 피클 실전 팁 노트</a></p>
   </div>
 </header>
 
@@ -89,11 +119,13 @@ PAGE = """<!doctype html>
   </div>
 </footer>
 
+<script src="../assets/js/site.js" defer></script>
+
 </body>
 </html>
 """
 
-CARD = """    <li>
+CARD = """    <li data-category="{category}"{extra}>
       <a class="card" href="{path}">
         <div class="card-meta">
           <span class="chip">{category}</span>
@@ -116,6 +148,18 @@ def indent(body: str) -> str:
     return "\n".join(("      " + ln) if ln.strip() else "" for ln in lines)
 
 
+def card_extra(keywords: str, tags: str) -> str:
+    """카드에 붙일 검색·필터용 data 속성 문자열. 비어 있으면 생략한다."""
+    parts = []
+    keywords = " ".join(keywords.split())
+    if keywords:
+        parts.append(f' data-keywords="{html.escape(keywords)}"')
+    tag_list = [t.strip() for t in tags.split(",") if t.strip()]
+    if tag_list:
+        parts.append(f' data-tags="{html.escape(",".join(tag_list), quote=True)}"')
+    return "".join(parts)
+
+
 def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--tip-id", required=True)
@@ -126,6 +170,8 @@ def main() -> int:
     p.add_argument("--summary", required=True)
     p.add_argument("--body", required=True, help="본문 HTML 조각 파일 경로")
     p.add_argument("--date", default=None, help="YYYY-MM-DD (기본: 오늘, Asia/Seoul)")
+    p.add_argument("--keywords", default="", help="(선택) 목록 검색용 보조 키워드")
+    p.add_argument("--tags", default="", help="(선택) 태그 필터 칩, 쉼표로 구분")
     p.add_argument("--dry-run", action="store_true")
     a = p.parse_args()
 
@@ -166,6 +212,7 @@ def main() -> int:
     card = CARD.format(
         path=path,
         category=html.escape(a.category),
+        extra=card_extra(a.keywords, a.tags),
         date=today.isoformat(),
         date_kr=date_kr,
         title=html.escape(a.title),
@@ -182,7 +229,7 @@ def main() -> int:
     new_inner = f"\n{card}{old_cards}".rstrip("\n") + "\n" if old_cards else f"\n{card}"
     new_index = f"{head}{START}{new_inner}{END}{tail}"
 
-    data["published"].insert(0, {
+    record = {
         "no": no,
         "tipId": a.tip_id,
         "date": today.isoformat(),
@@ -191,9 +238,12 @@ def main() -> int:
         "subtitle": a.subtitle,
         "category": a.category,
         "summary": a.summary,
+        "tags": [t.strip() for t in a.tags.split(",") if t.strip()],
+        "keywords": " ".join(a.keywords.split()),
         "path": path,
         "url": data["site"]["baseUrl"].rstrip("/") + "/" + path,
-    })
+    }
+    data["published"].insert(0, record)
     before = len(data["queue"])
     data["queue"] = [q for q in data["queue"] if q["tipId"] != a.tip_id]
     if len(data["queue"]) == before:

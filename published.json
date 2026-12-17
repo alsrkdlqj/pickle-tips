@@ -49,6 +49,12 @@
       "subtitle": "삼성 갤럭시 기준 · 1분 설정",
       "category": "설정",
       "summary": "기본 디지털 어시스턴트를 피클로 바꾸면 측면 버튼 길게 누르기로 바로 대화합니다.",
+      "tags": [
+        "갤럭시",
+        "음성",
+        "자동화"
+      ],
+      "keywords": "갤럭시 측면 버튼 빅스비 어시스턴트 음성 음성모드 단축 아이콘 one ui 설정 1분",
       "path": "posts/2026-12-17-side-button-voice.html",
       "url": "https://alsrkdlqj.github.io/pickle-tips/posts/2026-12-17-side-button-voice.html"
     },
@@ -61,6 +67,11 @@
       "subtitle": "깜빡하기 전에 피클이 먼저 말 걸게 하기",
       "category": "자동화",
       "summary": "리마인드, 배송 추적, 아침 브리핑까지 정해진 시각에 먼저 챙겨 줍니다.",
+      "tags": [
+        "알림",
+        "자동화"
+      ],
+      "keywords": "알림 리마인더 기한 배송 추적 아침 브리핑 매일 정해진 시각 스케줄",
       "path": "posts/2026-12-14-reminders-and-briefing.html",
       "url": "https://alsrkdlqj.github.io/pickle-tips/posts/2026-12-14-reminders-and-briefing.html"
     },
@@ -73,6 +84,11 @@
       "subtitle": "타자 칠 필요 없이 사진 한 장으로 끝내기",
       "category": "업무",
       "summary": "안내문·공문·영수증을 사진으로 올리면 일정 등록부터 서류 초안까지 정리됩니다.",
+      "tags": [
+        "사진",
+        "문서"
+      ],
+      "keywords": "공문 안내문 영수증 사진 캡처 일정 등록 캘린더 서류 초안",
       "path": "posts/2026-12-13-photo-to-calendar.html",
       "url": "https://alsrkdlqj.github.io/pickle-tips/posts/2026-12-13-photo-to-calendar.html"
     },
@@ -85,6 +101,11 @@
       "subtitle": "안 될 것 같아 포기하기 전에 피클에게 먼저 물어보기",
       "category": "시작하기",
       "summary": "혼자 미리 접지 말고, 말 한 번 던져 보는 것에서 시작합니다.",
+      "tags": [
+        "초보",
+        "대화"
+      ],
+      "keywords": "처음 시작 질문 시도 부탁 말 걸기 초보 망설임",
       "path": "posts/2026-12-12-just-say-it-first.html",
       "url": "https://alsrkdlqj.github.io/pickle-tips/posts/2026-12-12-just-say-it-first.html"
     },
@@ -97,6 +118,11 @@
       "subtitle": "글쓰기·공지·보고서·팁 정리까지, 한 줄이면 충분합니다",
       "category": "글쓰기",
       "summary": "공지·보고서·이메일 초안까지, 한 줄만 던지면 끝. 이 블로그의 첫 글도 그렇게 시작했습니다.",
+      "tags": [
+        "초보",
+        "문서"
+      ],
+      "keywords": "제목 키워드 글쓰기 초안 공지 보고서 이메일 메모",
       "path": "posts/2026-12-11-title-only-writing.html",
       "url": "https://alsrkdlqj.github.io/pickle-tips/posts/2026-12-11-title-only-writing.html"
     }

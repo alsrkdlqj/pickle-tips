@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf9f4">
+<script>
+  // 저장된 테마를 화면이 그려지기 전에 적용해 깜빡임을 줄입니다.
+  (function () {
+    try {
+      var saved = localStorage.getItem('pickle-tips-theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = (saved === 'light' || saved === 'dark') ? saved : (dark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (err) {}
+  })();
+</script>
+<style>
+  /* 스타일시트를 읽기 전 흰 화면이 번쩍이지 않도록 배경색만 먼저 칠합니다. */
+  html { background: #fbf9f4; }
+  html[data-theme="dark"] { background: #101310; }
+</style>
+<title>미니앱 만들기, 전혀 어렵지 않아요 · 민가이버의 피클 실전 팁 노트</title>
+<meta name="description" content="기획서도 디자인도 필요 없이, 보고 싶은 화면을 한 문장으로 던지면 됩니다.">
+<meta property="og:title" content="미니앱 만들기, 전혀 어렵지 않아요">
+<meta property="og:description" content="기획서도 디자인도 필요 없이, 보고 싶은 화면을 한 문장으로 던지면 됩니다.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥒</text></svg>">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header site-header--compact">
+  <div class="wrap">
+    <div class="header-row">
+      <p class="brand"><a href="../index.html">Pickle Tips</a> <span class="dot">·</span> 6편</p>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 바꾸기">
+        <span class="theme-toggle__icon" aria-hidden="true">🖥</span>
+        <span class="theme-toggle__label">시스템</span>
+      </button>
+    </div>
+    <p class="site-desc"><a href="../index.html">🥒 민가이버의 피클 실전 팁 노트</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="post">
+
+    <header class="post-head">
+      <div class="card-meta">
+        <span class="chip">미니앱</span>
+        <time datetime="2026-12-18">2026년 12월 18일</time>
+      </div>
+      <h1>미니앱 만들기, 전혀 어렵지 않아요</h1>
+      <p class="subtitle">코딩 몰라도 카톡하듯 한 줄만 말하면 1분 만에 나만의 앱</p>
+    </header>
+
+    <div class="prose">
+      <p>채팅창에서 일정이나 목록을 주고받다 보면 대화가 길어질수록 예전 내용이 위로 밀려나 다시 찾기 번거로워집니다. 그렇다고 나만의 화면 하나 만들자고 코딩을 배우거나 복잡한 기획서를 쓸 수도 없는 노릇입니다.</p>
+      <p>피클에서는 보고 싶은 화면이나 자주 챙겨야 하는 목록을 카톡하듯 한 문장으로 부탁하면 1분 만에 나만의 미니앱으로 만들어 줍니다. 복잡한 설명서 없이 바로 열어 쓰고, 내 탭에 고정해 두고 계속 꺼내 볼 수 있습니다.</p>
+
+      <h2>한 줄로 바로 만들어 보는 미니앱</h2>
+      <p>거창하게 디자인이나 기능을 정하지 않아도 괜찮습니다. 내가 매일 보고 싶은 화면이나 자주 까먹는 일 하나만 떠올려 그대로 말하면 됩니다.</p>
+      <ul>
+        <li><code>"자주 쓰는 좋은 대화 표현 모아 두는 앨범 만들어 줘"</code></li>
+        <li><code>"모임 커피 주문 모으는 단체 주문표 미니앱 만들어 줘"</code></li>
+        <li><code>"내가 자주 해 먹는 요리 레시피북 앨범 하나 만들어 줘"</code></li>
+      </ul>
+
+      <h2>상황별 그대로 따라 써 보는 주문 예시</h2>
+      <p>혼자 쓰는 기록부터 여러 명이 함께 보는 화면까지, 생활 속에서 자주 쓰이는 형태는 대략 네 가지로 나뉩니다.</p>
+      <ol>
+        <li><strong>단체 커피·점심 취합</strong> — <code>"팀원들 커피 메뉴 취합하는 단체 주문표 미니앱 만들어 줘"</code></li>
+        <li><strong>여행·출장 일정 정리</strong> — <code>"이번 주말 가족여행 동선이랑 준비물 체크리스트 미니앱 만들어 줘"</code></li>
+        <li><strong>함께 쓰는 할 일 관리</strong> — <code>"공용 할 일이랑 내 할 일 나눠서 보는 팀 할 일 보드 만들어 줘"</code></li>
+        <li><strong>매일 기록·간단한 도구</strong> — <code>"매일 물 마신 횟수 찍는 스탬프 카드 만들어 줘"</code> 또는 <code>"오늘 점심 뭐 먹을지 룰렛 만들어 줘"</code></li>
+      </ol>
+
+      <h2>만들어 본 뒤에는 한 마디씩 덧붙여 키워 보세요</h2>
+      <p>처음부터 모든 기능을 완벽하게 설명하려 애쓸 필요는 없습니다. 일단 하나 만들어 열어 본 뒤 실제 화면을 보면서 부족한 점만 한두 마디씩 덧붙이는 편이 훨씬 빠릅니다.</p>
+      <ul>
+        <li>글자가 작아 보이면 <code>"글씨 좀 키워 줘"</code>라고 말하면 바로 반영됩니다.</li>
+        <li>동선이나 위치가 궁금할 때는 <code>"여기에 지도도 넣어 줘"</code>처럼 한 줄만 더하면 됩니다.</li>
+        <li>직접 눌러 보고 고치는 과정을 두세 번만 거쳐도 내 손에 딱 맞는 화면이 완성됩니다.</li>
+      </ul>
+
+      <div class="callout"><p>오늘 해 볼 일: 요즘 머릿속에 자주 맴돌거나 자꾸 잊어버리는 목록 하나를 골라, 피클에게 한 문장으로 미니앱 제작을 부탁해 보세요.</p></div>
+    </div>
+
+    <nav class="post-nav">
+      <a class="btn" href="../index.html">← 글 목록으로</a>
+      <a class="btn primary" href="../posts/2026-12-17-side-button-voice.html">갤럭시 측면 버튼 한 번으로 피클 음성 모드 열기 →</a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>민가이버의 피클 실전 팁 노트 · 2026년 12월 18일 발행</p>
+    <p>피클(AI 비서)을 직접 써 보며 남긴 기록입니다. 개인정보는 담지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+
+</body>
+</html>

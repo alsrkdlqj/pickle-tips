@@ -41,6 +41,20 @@
   },
   "published": [
     {
+      "no": 6,
+      "tipId": "m_1796916550452",
+      "date": "2026-12-18",
+      "slug": "first-mini-app",
+      "title": "미니앱 만들기, 전혀 어렵지 않아요",
+      "subtitle": "코딩 몰라도 카톡하듯 한 줄만 말하면 1분 만에 나만의 앱",
+      "category": "미니앱",
+      "summary": "기획서도 디자인도 필요 없이, 보고 싶은 화면을 한 문장으로 던지면 됩니다.",
+      "tags": [],
+      "keywords": "",
+      "path": "posts/2026-12-18-first-mini-app.html",
+      "url": "https://alsrkdlqj.github.io/pickle-tips/posts/2026-12-18-first-mini-app.html"
+    },
+    {
       "no": 5,
       "tipId": "s_1796804362237_rw5w",
       "date": "2026-12-17",
@@ -128,15 +142,6 @@
     }
   ],
   "queue": [
-    {
-      "tipId": "m_1796916550452",
-      "slug": "first-mini-app",
-      "title": "미니앱 만들기, 전혀 어렵지 않아요",
-      "subtitle": "코딩 몰라도 카톡하듯 한 줄만 말하면 1분 만에 나만의 앱",
-      "category": "미니앱",
-      "summary": "기획서도 디자인도 필요 없이, 보고 싶은 화면을 한 문장으로 던지면 됩니다.",
-      "notes": null
-    },
     {
       "tipId": "m_1796916451380",
       "slug": "grow-mini-app",

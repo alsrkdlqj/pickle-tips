@@ -3,6 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf9f4">
+<script>
+  // 저장된 테마를 화면이 그려지기 전에 적용해 깜빡임을 줄입니다.
+  (function () {
+    try {
+      var saved = localStorage.getItem('pickle-tips-theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = (saved === 'light' || saved === 'dark') ? saved : (dark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (err) {}
+  })();
+</script>
+<style>
+  /* 스타일시트를 읽기 전 흰 화면이 번쩍이지 않도록 배경색만 먼저 칠합니다. */
+  html { background: #fbf9f4; }
+  html[data-theme="dark"] { background: #101310; }
+</style>
 <title>민가이버의 피클 실전 팁 노트</title>
 <meta name="description" content="코딩 몰라도, 말 한마디로. 피클(AI 비서)을 실전에서 써 먹은 팁을 매일 한 편씩 쌓는 노트입니다.">
 <meta property="og:title" content="민가이버의 피클 실전 팁 노트">
@@ -15,7 +33,13 @@
 
 <header class="site-header">
   <div class="wrap">
-    <p class="brand">Pickle Tips <span class="dot">·</span> 매일 한 편</p>
+    <div class="header-row">
+      <p class="brand">Pickle Tips <span class="dot">·</span> 매일 한 편</p>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 바꾸기">
+        <span class="theme-toggle__icon" aria-hidden="true">🖥</span>
+        <span class="theme-toggle__label">시스템</span>
+      </button>
+    </div>
     <h1 class="site-title"><a href="index.html">🥒 민가이버의 피클 실전 팁 노트</a></h1>
     <p class="site-desc">코딩 몰라도, 말 한마디로. 직접 써 보고 남은 피클 활용 팁을 하루에 한 편씩 쌓아 둡니다.</p>
   </div>
@@ -33,9 +57,26 @@
     <span class="count" id="post-count"></span>
   </div>
 
+  <section class="post-tools" aria-label="글 찾기">
+    <div class="search-field">
+      <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+        <path d="M12.8 12.8 L17 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+      </svg>
+      <input class="search-input" id="search-input" type="search" inputmode="search"
+             placeholder="제목·요약·카테고리·키워드로 찾기" autocomplete="off" spellcheck="false"
+             aria-label="글 검색" aria-describedby="search-hint">
+      <button class="search-clear" id="search-clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+    </div>
+    <div class="chip-row" id="cat-chips" role="group" aria-label="카테고리 필터"></div>
+    <div class="chip-row chip-row--tags" id="tag-chips" role="group" aria-label="태그 필터" hidden></div>
+    <p class="result-line" id="result-line" role="status" aria-live="polite"></p>
+    <p class="sr-only" id="search-hint">검색어를 지우려면 Esc 키를, 검색창으로 바로 가려면 / 키를 누르세요.</p>
+  </section>
+
   <ul class="post-list">
 <!-- POSTS:START -->
-    <li>
+    <li data-category="설정" data-keywords="갤럭시 측면 버튼 빅스비 어시스턴트 음성 음성모드 단축 아이콘 one ui 설정 1분" data-tags="갤럭시,음성,자동화">
       <a class="card" href="posts/2026-12-17-side-button-voice.html">
         <div class="card-meta">
           <span class="chip">설정</span>
@@ -46,7 +87,7 @@
         <span class="more">읽기 →</span>
       </a>
     </li>
-    <li>
+    <li data-category="자동화" data-keywords="알림 리마인더 기한 배송 추적 아침 브리핑 매일 정해진 시각 스케줄" data-tags="알림,자동화">
       <a class="card" href="posts/2026-12-14-reminders-and-briefing.html">
         <div class="card-meta">
           <span class="chip">자동화</span>
@@ -57,7 +98,7 @@
         <span class="more">읽기 →</span>
       </a>
     </li>
-    <li>
+    <li data-category="업무" data-keywords="공문 안내문 영수증 사진 캡처 일정 등록 캘린더 서류 초안" data-tags="사진,문서">
       <a class="card" href="posts/2026-12-13-photo-to-calendar.html">
         <div class="card-meta">
           <span class="chip">업무</span>
@@ -68,7 +109,7 @@
         <span class="more">읽기 →</span>
       </a>
     </li>
-    <li>
+    <li data-category="시작하기" data-keywords="처음 시작 질문 시도 부탁 말 걸기 초보 망설임" data-tags="초보,대화">
       <a class="card" href="posts/2026-12-12-just-say-it-first.html">
         <div class="card-meta">
           <span class="chip">시작하기</span>
@@ -79,7 +120,7 @@
         <span class="more">읽기 →</span>
       </a>
     </li>
-    <li>
+    <li data-category="글쓰기" data-keywords="제목 키워드 글쓰기 초안 공지 보고서 이메일 메모" data-tags="초보,문서">
       <a class="card" href="posts/2026-12-11-title-only-writing.html">
         <div class="card-meta">
           <span class="chip">글쓰기</span>
@@ -93,6 +134,12 @@
 <!-- POSTS:END -->
   </ul>
 
+  <div class="empty-state" id="empty-state" hidden>
+    <p class="empty-state__title">조건에 맞는 글이 없어요.</p>
+    <p class="empty-state__desc">검색어를 짧게 바꾸거나 필터를 풀어 보세요.</p>
+    <button type="button" class="btn" id="reset-filters">전체 글 보기</button>
+  </div>
+
 </main>
 
 <footer class="site-footer">
@@ -102,14 +149,7 @@
   </div>
 </footer>
 
-<script>
-  // 글 개수를 자동으로 세어 표시 (새 글을 추가해도 그대로 동작)
-  document.addEventListener('DOMContentLoaded', function () {
-    var n = document.querySelectorAll('.post-list > li').length;
-    var el = document.getElementById('post-count');
-    if (el) el.textContent = '모두 ' + n + '편';
-  });
-</script>
+<script src="assets/js/site.js" defer></script>
 
 </body>
 </html>

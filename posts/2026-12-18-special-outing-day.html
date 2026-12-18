@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf9f4">
+<script>
+  // 저장된 테마를 화면이 그려지기 전에 적용해 깜빡임을 줄입니다.
+  (function () {
+    try {
+      var saved = localStorage.getItem('pickle-tips-theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = (saved === 'light' || saved === 'dark') ? saved : (dark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (err) {}
+  })();
+</script>
+<style>
+  /* 스타일시트를 읽기 전 흰 화면이 번쩍이지 않도록 배경색만 먼저 칠합니다. */
+  html { background: #fbf9f4; }
+  html[data-theme="dark"] { background: #101310; }
+</style>
+<title>출장길 하루, 피클을 이렇게 썼습니다 · 민가이버의 피클 실전 팁 노트</title>
+<meta name="description" content="출장 동선 미니앱, 역할 나눠 맡기기, 현장에서 필요해 만든 작은 도구까지 — 이동이 많은 날의 기록.">
+<meta property="og:title" content="출장길 하루, 피클을 이렇게 썼습니다">
+<meta property="og:description" content="출장 동선 미니앱, 역할 나눠 맡기기, 현장에서 필요해 만든 작은 도구까지 — 이동이 많은 날의 기록.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥒</text></svg>">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header site-header--compact">
+  <div class="wrap">
+    <div class="header-row">
+      <p class="brand"><a href="../index.html">Pickle Tips</a> <span class="dot">·</span> 7편</p>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 바꾸기">
+        <span class="theme-toggle__icon" aria-hidden="true">🖥</span>
+        <span class="theme-toggle__label">시스템</span>
+      </button>
+    </div>
+    <p class="site-desc"><a href="../index.html">🥒 민가이버의 피클 실전 팁 노트</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="post">
+
+    <header class="post-head">
+      <div class="card-meta">
+        <span class="chip">활용기</span>
+        <time datetime="2026-12-18">2026년 12월 18일</time>
+      </div>
+      <h1>출장길 하루, 피클을 이렇게 썼습니다</h1>
+      <p class="subtitle">특별편 · 서울 마곡 AI 행사 다녀오며 실제로 꺼내 쓴 세 가지</p>
+    </header>
+
+    <div class="prose">
+      <p>아침 기차를 타고 서울 마곡에서 열린 AI 행사에 다녀온 날입니다. 기차역에서 행사장까지, 행사장에서 다시 귀경 버스까지 이동이 많았습니다. 이런 날일수록 길을 찾고 시간을 재는 데 신경 쓸 일이 많아지는데, 오늘은 피클을 실제로 어떻게 썼는지 세 가지로 정리해 보았습니다.</p>
+
+      <h2>출장 동선은 미니앱 하나로, 약도는 눌러서 크게</h2>
+      <p>아침 출발 기차부터 서울 시내 환승, 행사장, 저녁 귀경 버스까지 오늘의 동선을 한 화면에 정리한 미니앱을 만들어 홈 화면에 추가해 두고 다녔습니다. 대화 기록을 거슬러 올라가지 않아도 휴대폰만 열면 다음에 무엇을 타야 하는지 바로 보였습니다.</p>
+      <p>처음부터 완벽했던 건 아닙니다. 이동하면서 불편한 점을 한 마디씩 덧붙였습니다.</p>
+      <ul>
+        <li><code>"4층에서 몇 층으로 가야 하는지, 거기에서 어디로 가야 하는지도 있으면 좋겠어"</code> — 행사장 층별 이동 안내가 추가됐습니다.</li>
+        <li><code>"행사장에서 지하철 가는 약도도 좀 넣어 줘"</code> — 약도 그림이 들어갔습니다.</li>
+        <li><code>"약도가 너무 작아서 안 보여"</code> — 고해상도 지도로 다시 그리고, 누르면 전체 화면으로 뜨는 확대 화면을 달았습니다.</li>
+        <li><code>"90도 돌려서 크게 보여 줘"</code>, <code>"반대로 돌려 줘"</code> — 세로 화면에 꽉 차게 지도를 돌려 보여 주는 방식으로 바뀌었습니다.</li>
+      </ul>
+      <p>환승 시간표도 마찬가지였습니다. <code>"4시 55분에 나갈 수도, 5시 5분에 나갈 수도 있으니 그때마다 어떻게 가는지 한눈에 보이면 좋겠어"</code>라고 말하자 출발 시각별 선택표와 노선별 소요 시간이 들어갔습니다. 지금 시각과 완료 체크에 맞춰 다음 구간으로 화면이 알아서 넘어가는 기능까지, 말 한마디로 붙었습니다.</p>
+
+      <h2>낯선 현장에서는 사진 한 장이면 충분했습니다</h2>
+      <p>처음 가 본 행사장에서는 방향을 잃기 쉬웠습니다. 천장 안내 표지판을 찍어 보내며 <code>"어디"</code>라고만 물었더니, 어느 쪽으로 가서 몇 층으로 올라가야 하는지 바로 짚어 주었습니다. 지하 식당가에서도 층 안내판 사진 한 장으로 먹을 곳을 찾았고, 홍대입구 다음 역에서 잘못 내려 반대 방향 열차를 기다리게 됐을 때는 왜 열차가 안 오는지, 어느 열차를 타야 하는지 바로 확인해 주었습니다.</p>
+      <p>길을 아는 것뿐 아니라, 그 순간의 판단을 대신 확인해 주는 것이 이동하는 날에는 큰 도움이 됐습니다.</p>
+
+      <h2>한 가지 일은 역할을 나눠 함께 맡기기</h2>
+      <p>피클을 하나만 쓰지 않고 용도별로 역할을 나눠 두었더니, 기차 안에서도 일이 끊기지 않았습니다. 오늘은 새로 기획하던 앱의 다음 버전을 두고 역할별로 관점을 나눠 의견을 모으게 했습니다.</p>
+      <ul>
+        <li><strong>자료 정리</strong> — 오래 걸리는 대량 정리 작업을 한 역할이 맡다가 중간에 다른 역할로 넘겨 끝까지 이어 가게 했습니다.</li>
+        <li><strong>기획·문서</strong> — 실제 휴대폰에서 생기는 제약, 구조와 테스트 방법, 어르신이 쓰실 때의 경험처럼 서로 다른 관점에서 의견을 내고 하나의 명세서로 정리했습니다.</li>
+        <li><strong>개발·일정 관리</strong> — 정해진 내용을 바탕으로 개발을 시작하게 두고, 저는 출장 동선과 일정을 다듬는 데 집중했습니다.</li>
+      </ul>
+      <p>여러 역할에 같은 일을 한꺼번에 맡기기보다, 진행을 맡을 한 곳을 정하고 나머지는 필요한 재료와 의견만 보태게 하니 결과가 더 깔끔했습니다.</p>
+
+      <h2>현장에서 필요해진 도구는 그 자리에서</h2>
+      <p>이동 중에 필요해지면 그 자리에서 작은 도구를 만들어 바로 써 보기도 했습니다.</p>
+      <ul>
+        <li><strong>잔액 조회 앱</strong> — 카드 잔액을 확인하려고 앱을 열면 바로 보여 주는 작은 앱이 그날 오전에 새 버전으로 올라왔습니다. 이동 중에 받아 바로 테스트해 보고, 잘 나오는 화면을 찍어 보내자 그 사진이 그대로 개발로 이어져 하루 사이에 여러 번 다듬어졌습니다.</li>
+        <li><strong>운동 코치 명세서</strong> — 전에 만들어 둔 운동 코치 미니앱의 기능과 구조를 정리해 달라고 하니 13쪽짜리 명세서 PDF로 만들어 메일로 보내 주었습니다. 나중에 이어서 고치거나 다른 사람에게 설명할 때 기준이 되는 문서입니다.</li>
+      </ul>
+      <p>현장에서 <code>"이런 게 있으면 좋겠는데"</code> 하고 던진 말이 그날 안에 작은 앱이나 문서로 돌아오는 경험은 해 볼수록 손이 익습니다.</p>
+
+      <h2>이동이 많은 날에 써 본 원칙</h2>
+      <ol>
+        <li><strong>첫 화면은 동선 하나로</strong> — 기차·환승·행사장·귀경을 미니앱 하나에 모아 두면 이동 중에 대화를 뒤질 일이 줄어듭니다.</li>
+        <li><strong>불편한 점은 본 그 자리에서 한 마디로</strong> — "작아", "안 보여", "반대로 돌려 줘"처럼 짧게 말해도 충분합니다. 말할 때마다 화면이 내 손에 맞게 바뀝니다.</li>
+        <li><strong>진행은 한 역할에, 의견은 여럿에게</strong> — 역할을 나눠 두면 조사·기획·개발을 동시에 굴리면서도 일이 한곳에서 막히지 않습니다.</li>
+      </ol>
+
+      <div class="callout"><p>오늘 해 볼 일: 이번 주에 낯선 곳으로 이동할 일이 있다면, 출발 전에 피클에게 <code>"오늘 동선이랑 환승 시간표, 약도를 미니앱 하나로 만들어 줘"</code>라고 한 번 부탁해 보고, 현장에서 보이는 대로 한 마디씩 고쳐 보세요.</p></div>
+    </div>
+
+    <nav class="post-nav">
+      <a class="btn" href="../index.html">← 글 목록으로</a>
+      <a class="btn primary" href="../posts/2026-12-18-first-mini-app.html">미니앱 만들기, 전혀 어렵지 않아요 →</a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>민가이버의 피클 실전 팁 노트 · 2026년 12월 18일 발행</p>
+    <p>피클(AI 비서)을 직접 써 보며 남긴 기록입니다. 개인정보는 담지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+
+</body>
+</html>

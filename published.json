@@ -41,6 +41,24 @@
   },
   "published": [
     {
+      "no": 7,
+      "tipId": "s_20261218_special_outing",
+      "date": "2026-12-18",
+      "slug": "special-outing-day",
+      "title": "출장길 하루, 피클을 이렇게 썼습니다",
+      "subtitle": "특별편 · 서울 마곡 AI 행사 다녀오며 실제로 꺼내 쓴 세 가지",
+      "category": "활용기",
+      "summary": "출장 동선 미니앱, 역할 나눠 맡기기, 현장에서 필요해 만든 작은 도구까지 — 이동이 많은 날의 기록.",
+      "tags": [
+        "출장",
+        "미니앱",
+        "활용기"
+      ],
+      "keywords": "출장 동선 미니앱 약도 확대 회전 시간표 환승 표지판 사진 역할 분담 협력 잔액 조회 명세서 현장 도구",
+      "path": "posts/2026-12-18-special-outing-day.html",
+      "url": "https://alsrkdlqj.github.io/pickle-tips/posts/2026-12-18-special-outing-day.html"
+    },
+    {
       "no": 6,
       "tipId": "m_1796916550452",
       "date": "2026-12-18",

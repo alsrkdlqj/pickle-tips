@@ -18,6 +18,7 @@
 
   --date 를 주지 않으면 Asia/Seoul 기준 오늘 날짜를 쓴다.
   --dry-run 을 주면 파일을 쓰지 않고 결과만 보여 준다.
+  --allow-same-date 를 주면 같은 날짜에 이미 글이 있어도 새 글을 추가한다(특별편 등).
 
   선택 사항 (없어도 그대로 동작한다)
     --keywords '측면 버튼 빅스비 음성'   목록 검색에만 쓰이는 보조 키워드
@@ -170,6 +171,7 @@ def main() -> int:
     p.add_argument("--summary", required=True)
     p.add_argument("--body", required=True, help="본문 HTML 조각 파일 경로")
     p.add_argument("--date", default=None, help="YYYY-MM-DD (기본: 오늘, Asia/Seoul)")
+    p.add_argument("--allow-same-date", action="store_true", help="같은 날짜에 이미 발행된 글이 있어도 추가한다")
     p.add_argument("--keywords", default="", help="(선택) 목록 검색용 보조 키워드")
     p.add_argument("--tags", default="", help="(선택) 태그 필터 칩, 쉼표로 구분")
     p.add_argument("--dry-run", action="store_true")
@@ -179,7 +181,7 @@ def main() -> int:
     today = datetime.date.fromisoformat(a.date) if a.date else datetime.datetime.now(TZ).date()
 
     for item in data["published"]:
-        if item["date"] == today.isoformat():
+        if item["date"] == today.isoformat() and not a.allow_same_date:
             print(f"SKIP: {today} 에 이미 발행된 글이 있습니다 ({item['path']})", file=sys.stderr)
             return 2
         if item["tipId"] == a.tip_id:

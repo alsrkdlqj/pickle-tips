@@ -41,6 +41,20 @@
   },
   "published": [
     {
+      "no": 8,
+      "tipId": "m_1796916451380",
+      "date": "2026-12-21",
+      "slug": "grow-mini-app",
+      "title": "쓰던 미니앱도 데이터 그대로, 말 한마디로 기능 추가",
+      "subtitle": "\"처음부터 다시 짜야 합니다\" 없이 계속 키우기",
+      "category": "미니앱",
+      "summary": "이미 쌓인 기록은 그대로 두고, 불편한 점만 말로 덧붙여 고칩니다.",
+      "tags": [],
+      "keywords": "",
+      "path": "posts/2026-12-21-grow-mini-app.html",
+      "url": "https://alsrkdlqj.github.io/pickle-tips/posts/2026-12-21-grow-mini-app.html"
+    },
+    {
       "no": 7,
       "tipId": "s_20261218_special_outing",
       "date": "2026-12-18",
@@ -160,15 +174,6 @@
     }
   ],
   "queue": [
-    {
-      "tipId": "m_1796916451380",
-      "slug": "grow-mini-app",
-      "title": "쓰던 미니앱도 데이터 그대로, 말 한마디로 기능 추가",
-      "subtitle": "\"처음부터 다시 짜야 합니다\" 없이 계속 키우기",
-      "category": "미니앱",
-      "summary": "이미 쌓인 기록은 그대로 두고, 불편한 점만 말로 덧붙여 고칩니다.",
-      "notes": null
-    },
     {
       "tipId": "m_1796914792523",
       "slug": "mini-app-by-voice",

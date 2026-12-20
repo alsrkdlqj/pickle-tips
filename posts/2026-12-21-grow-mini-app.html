@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf9f4">
+<script>
+  // 저장된 테마를 화면이 그려지기 전에 적용해 깜빡임을 줄입니다.
+  (function () {
+    try {
+      var saved = localStorage.getItem('pickle-tips-theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = (saved === 'light' || saved === 'dark') ? saved : (dark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (err) {}
+  })();
+</script>
+<style>
+  /* 스타일시트를 읽기 전 흰 화면이 번쩍이지 않도록 배경색만 먼저 칠합니다. */
+  html { background: #fbf9f4; }
+  html[data-theme="dark"] { background: #101310; }
+</style>
+<title>쓰던 미니앱도 데이터 그대로, 말 한마디로 기능 추가 · 민가이버의 피클 실전 팁 노트</title>
+<meta name="description" content="이미 쌓인 기록은 그대로 두고, 불편한 점만 말로 덧붙여 고칩니다.">
+<meta property="og:title" content="쓰던 미니앱도 데이터 그대로, 말 한마디로 기능 추가">
+<meta property="og:description" content="이미 쌓인 기록은 그대로 두고, 불편한 점만 말로 덧붙여 고칩니다.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥒</text></svg>">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header site-header--compact">
+  <div class="wrap">
+    <div class="header-row">
+      <p class="brand"><a href="../index.html">Pickle Tips</a> <span class="dot">·</span> 8편</p>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 바꾸기">
+        <span class="theme-toggle__icon" aria-hidden="true">🖥</span>
+        <span class="theme-toggle__label">시스템</span>
+      </button>
+    </div>
+    <p class="site-desc"><a href="../index.html">🥒 민가이버의 피클 실전 팁 노트</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="post">
+
+    <header class="post-head">
+      <div class="card-meta">
+        <span class="chip">미니앱</span>
+        <time datetime="2026-12-21">2026년 12월 21일</time>
+      </div>
+      <h1>쓰던 미니앱도 데이터 그대로, 말 한마디로 기능 추가</h1>
+      <p class="subtitle">&quot;처음부터 다시 짜야 합니다&quot; 없이 계속 키우기</p>
+    </header>
+
+    <div class="prose">
+      <p>메모장이나 기록용 미니앱을 막상 만들어 쓰다 보면 처음에는 보이지 않던 아쉬운 점이 하나둘 눈에 띱니다. 글씨 크기를 조금 바꾸고 싶기도 하고, 상단에 주제별 탭을 나누고 싶어지기도 합니다.</p>
+      <p>보통 프로그램은 쓰던 중에 구조를 바꾸려면 &ldquo;처음부터 새로 만들어야 합니다&rdquo;라는 답이 돌아오기 쉽습니다. 하지만 피클 미니앱은 이미 쌓여 있는 메모나 기록은 그대로 안전하게 둔 채, 원하는 기능이나 화면 구성만 말로 덧붙여 계속 키워 나갈 수 있습니다.</p>
+
+      <h2>화면 분위기부터 깔끔하게 손보기</h2>
+      <p>자주 여는 화면일수록 눈이 편해야 오래 쓰게 됩니다. 거창한 디자인 요청이 아니어도, 쓰면서 느낀 작은 불편을 그대로 말하면 바로 반영됩니다.</p>
+      <ul>
+        <li>색감 조절 — <code>"눈이 안 아프게 바탕은 기본 흰빛 회색, 포인트는 연한 민트 그린으로 맞춰 줘"</code></li>
+        <li>구조 정리 — <code>"주제별로 한눈에 볼 수 있게 상단에 탭을 나눠 줘"</code></li>
+        <li>불필요한 요소 덜어 내기 — <code>"날짜 표시는 빼고 내용만 깔끔하게 이어지게 해 줘"</code></li>
+      </ul>
+
+      <h2>쓰다가 필요한 기능만 하나씩 더하기</h2>
+      <p>함께 쓰는 미니앱이든 혼자 보는 기록장이든, 실제 사용 중에 떠오른 기능을 그때그때 추가할 수 있습니다. 기존에 적어 둔 내용은 건드리지 않고 새 기능만 얹어 줍니다.</p>
+      <ol>
+        <li><strong>새 글 표시 추가</strong> — <code>"지금 쓰는 메모장에 새 글 NEW 배지 달아 줘"</code></li>
+        <li><strong>작성자별 수정·삭제 구분</strong> — <code>"다른 사람이 내 글 못 지우게 작성자별 권한 분리해 줘"</code></li>
+        <li><strong>사진 첨부 지원</strong> — <code>"리스트에 사진도 같이 붙게 고쳐 줘"</code></li>
+      </ol>
+
+      <h2>처음부터 완벽하지 않아도 괜찮은 이유</h2>
+      <p>처음 만들 때 모든 기능을 한꺼번에 구상하느라 힘을 뺄 필요가 없습니다. 우선 가장 필요한 기능만 담아 작게 만들어 쓰고, 쓰다가 불편한 점이 보일 때마다 말로 한 가지씩 붙여 나가는 편이 훨씬 빠르고 실용적입니다.</p>
+      <p>쌓아 둔 데이터가 날아갈까 봐 망설일 필요도 없으니, 오늘 필요한 최소한의 화면으로 가볍게 시작해 보세요.</p>
+
+      <div class="callout"><p>오늘 해 볼 일: 지금 쓰고 있는 미니앱 중 하나를 열어 보고, 평소 조금 아쉬웠던 점 한 가지를 골라 피클에게 말로 수정을 부탁해 보세요.</p></div>
+    </div>
+
+    <nav class="post-nav">
+      <a class="btn" href="../index.html">← 글 목록으로</a>
+      <a class="btn primary" href="../posts/2026-12-18-special-outing-day.html">출장길 하루, 피클을 이렇게 썼습니다 →</a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>민가이버의 피클 실전 팁 노트 · 2026년 12월 21일 발행</p>
+    <p>피클(AI 비서)을 직접 써 보며 남긴 기록입니다. 개인정보는 담지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+
+</body>
+</html>

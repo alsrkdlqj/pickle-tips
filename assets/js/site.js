@@ -2,6 +2,8 @@
    · 테마: 시스템 기본 + 수동 토글(3단계) + localStorage 기억
    · 목록: 실시간 검색 · 카테고리/태그 필터 · 글 수 표시 · NEW 표시
    · 글: 목차(TOC) · 읽기 진행률 · 맨 위로 · 이미지 확대 · 링크 복사
+   · 조회수: 목록은 ?action=list 1회, 글은 6시간 중복 방지 후 ?action=hit
+     (조회수 API 가 없거나 실패하면 아무것도 보여 주지 않고 조용히 넘어갑니다)
    alert/confirm/prompt 는 쓰지 않습니다.
 */
 (function () {
@@ -11,6 +13,12 @@
   var MODE_LABEL = { auto: '시스템', light: '라이트', dark: '다크' };
   var MODE_ICON = { auto: '🖥', light: '☀️', dark: '🌙' };
   var MODE_ORDER = ['auto', 'light', 'dark'];
+
+  var VIEWS_API = 'https://alsrkdlqj.mycafe24.com/apps/pickle-tips/views.php';
+  var VIEWS_SEEN_KEY = 'pickle-tips-viewed:';
+  var VIEWS_SEEN_TTL = 6 * 60 * 60 * 1000; // 6시간
+  var VIEWS_TIMEOUT = 6000;
+  var VIEWS_SLUG_RE = /^[a-z0-9][a-z0-9-]{1,120}$/;
 
   /* ── 작은 도우미 ───────────────────────── */
   function safe(fn) {
@@ -475,7 +483,9 @@
         var badge = document.createElement('span');
         badge.className = 'badge-new';
         badge.textContent = 'NEW';
-        meta.appendChild(badge);
+        var views = meta.querySelector('[data-view-count]');
+        if (views) meta.insertBefore(badge, views);
+        else meta.appendChild(badge);
       });
     }
 
@@ -887,11 +897,147 @@
     update();
   }
 
+  /* ── 4. 조회수 ──────────────────────────── */
+  var Views = (function () {
+    /* API 호출: 2xx + JSON 이고 ok:true 일 때만 data 를 넘긴다. 실패는 조용히 null. */
+    function request(method, url, payload, done) {
+      var finished = false;
+
+      function finish(data) {
+        if (finished) return;
+        finished = true;
+        if (done) done(data);
+      }
+
+      var xhr;
+      try {
+        xhr = new XMLHttpRequest();
+        xhr.open(method, url, true);
+        xhr.timeout = VIEWS_TIMEOUT;
+      } catch (e) {
+        finish(null);
+        return;
+      }
+
+      if (payload) {
+        try {
+          xhr.setRequestHeader('Content-Type', 'application/json');
+        } catch (e) {}
+      }
+
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) return;
+        var data = null;
+        if (xhr.status >= 200 && xhr.status < 300) {
+          try {
+            data = JSON.parse(xhr.responseText);
+          } catch (e) {
+            data = null;
+          }
+        }
+        finish(data);
+      };
+      xhr.ontimeout = function () {
+        finish(null);
+      };
+      xhr.onerror = function () {
+        finish(null);
+      };
+      xhr.onabort = function () {
+        finish(null);
+      };
+
+      try {
+        xhr.send(payload ? JSON.stringify(payload) : null);
+      } catch (e) {
+        finish(null);
+      }
+    }
+
+    function paint(el, count) {
+      var n = Number(count);
+      if (!el || !isFinite(n) || n < 0) return;
+      var num = el.querySelector('[data-view-count-n]');
+      if (num) num.textContent = String(Math.floor(n));
+      else el.textContent = '조회 ' + Math.floor(n);
+      el.setAttribute('aria-label', '조회수 ' + Math.floor(n) + '회');
+      el.hidden = false;
+    }
+
+    function slugOf(el) {
+      var node = el;
+      while (node && node.nodeType === 1) {
+        var slug = node.getAttribute ? trim(node.getAttribute('data-view-slug')) : '';
+        if (slug) return slug;
+        node = node.parentNode;
+      }
+      return '';
+    }
+
+    /* 목록: ?action=list 한 번으로 모든 카드의 조회수를 채운다(증가 없음) */
+    function initList() {
+      var list = document.querySelector('.post-list');
+      if (!list) return;
+
+      var targets = [];
+      each(list.querySelectorAll('[data-view-count]'), function (el) {
+        var slug = slugOf(el);
+        if (slug && VIEWS_SLUG_RE.test(slug)) targets.push({ el: el, slug: slug });
+      });
+      if (!targets.length) return;
+
+      request('GET', VIEWS_API + '?action=list', null, function (data) {
+        if (!data || data.ok !== true || !data.counts || typeof data.counts !== 'object') return;
+        each(targets, function (t) {
+          if (!Object.prototype.hasOwnProperty.call(data.counts, t.slug)) return;
+          paint(t.el, data.counts[t.slug]);
+        });
+      });
+    }
+
+    /* 글 상세: 6시간 안에 이미 본 글이면 get, 아니면 hit */
+    function initPost() {
+      var head = document.querySelector('.post-head');
+      if (!head) return;
+
+      var el = head.querySelector('[data-view-count]');
+      var slug = trim(head.getAttribute('data-view-slug') || '');
+      if (!el || !slug || !VIEWS_SLUG_RE.test(slug)) return;
+
+      var now = (new Date()).getTime();
+      var seenKey = VIEWS_SEEN_KEY + slug;
+      var stamp = parseInt(storeGet(seenKey), 10);
+      var seen = !isNaN(stamp) && stamp > 0 && now >= stamp && now - stamp < VIEWS_SEEN_TTL;
+
+      if (seen) {
+        request('GET', VIEWS_API + '?action=get&slug=' + encodeURIComponent(slug), null, function (data) {
+          if (data && data.ok === true) paint(el, data.count);
+        });
+        return;
+      }
+
+      request('POST', VIEWS_API, { action: 'hit', slug: slug }, function (data) {
+        if (data && data.ok === true) {
+          paint(el, data.count);
+          storeSet(seenKey, String(now));
+        }
+      });
+    }
+
+    function init() {
+      initList();
+      initPost();
+    }
+
+    return { init: init };
+  })();
+
   /* ── 시작 ─────────────────────────────── */
   function boot() {
     safe(Theme.init);
     safe(initFilter);
     safe(initPost);
+    safe(Views.init);
   }
 
   if (document.readyState === 'loading') {

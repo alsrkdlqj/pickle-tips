@@ -556,6 +556,18 @@ mark.hit {
 
 .read-time::before { content: "·"; color: var(--line-strong); }
 
+/* 조회수 — views.php 가 정상 응답(ok:true)할 때만 hidden 이 풀립니다 */
+.view-count {
+  display: inline-block;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.view-count[hidden] { display: none; }
+.view-count__n { font-weight: 600; }
+.post-head .view-count::before { content: "·"; margin-right: 6px; color: var(--line-strong); }
+
 .prose > * { margin-top: 0; margin-bottom: 0; }
 .prose > * + * { margin-top: 1.15em; }
 

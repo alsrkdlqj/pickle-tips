@@ -26,6 +26,8 @@
 
   만드는 글 페이지에는 목차(TOC)·다크모드·읽기 진행률을 담당하는
   assets/js/site.js 가 함께 들어간다.
+  글 페이지의 post-head 와 목록 카드의 li 에도 조회수용 data-view-slug 와
+  조회수 자리(span.view-count, 기본 hidden)를 함께 넣는다.
 """
 
 import argparse
@@ -92,10 +94,11 @@ PAGE = """<!doctype html>
 <main class="wrap">
   <article class="post">
 
-    <header class="post-head">
+    <header class="post-head" data-view-slug="{slug}">
       <div class="card-meta">
         <span class="chip">{category}</span>
         <time datetime="{date}">{date_kr}</time>
+        <span class="view-count" data-view-count hidden>조회 <span class="view-count__n" data-view-count-n>0</span></span>
       </div>
       <h1>{title}</h1>
       <p class="subtitle">{subtitle}</p>
@@ -126,11 +129,12 @@ PAGE = """<!doctype html>
 </html>
 """
 
-CARD = """    <li data-category="{category}"{extra}>
+CARD = """    <li data-category="{category}"{extra} data-view-slug="{slug}">
       <a class="card" href="{path}">
         <div class="card-meta">
           <span class="chip">{category}</span>
           <time datetime="{date}">{date_kr}</time>
+          <span class="view-count" data-view-count hidden>조회 <span class="view-count__n" data-view-count-n>0</span></span>
         </div>
         <h3>{title}</h3>
         <p>{summary}</p>
@@ -208,6 +212,7 @@ def main() -> int:
         date=today.isoformat(),
         date_kr=date_kr,
         no=no,
+        slug=html.escape(a.slug, quote=True),
         body=indent(body),
         prev_button=prev_button,
     )
@@ -217,6 +222,7 @@ def main() -> int:
         extra=card_extra(a.keywords, a.tags),
         date=today.isoformat(),
         date_kr=date_kr,
+        slug=html.escape(a.slug, quote=True),
         title=html.escape(a.title),
         summary=html.escape(a.summary),
     )

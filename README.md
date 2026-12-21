@@ -31,6 +31,7 @@ tools/add_post.py          새 글 한 편을 안전하게 추가하는 도우�
 | 읽기 진행률·맨 위로 | 글 페이지 위쪽 3px 진행률 바, 오른쪽 아래 `↑` 버튼. |
 | 이미지 확대 | 본문 이미지를 누르면 화면 가득 보기(닫기 버튼·`Esc`). |
 | 링크 복사 | 글 제목 옆 `링크 복사` — `alert` 없이 버튼 글자로만 알려 줍니다. |
+| 조회수 | 목록 카드·글 머리에 `조회 N`. 카페24 조회수 API(`…/apps/pickle-tips/views.php`)가 정상 응답(`ok:true`)할 때만 나타나고, 없거나 실패하면 조용히 숨김 상태로 둡니다. 목록은 `?action=list` 한 번, 글은 6시간 중복 방지(`localStorage`) 후 `POST action:hit`. 새 글에는 `data-view-slug` 가 자동으로 붙습니다. |
 
 `alert` / `confirm` / `prompt` 는 쓰지 않습니다(WebView 대응).
 

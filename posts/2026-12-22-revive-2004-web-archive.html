@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf9f4">
+<script>
+  // 저장된 테마를 화면이 그려지기 전에 적용해 깜빡임을 줄입니다.
+  (function () {
+    try {
+      var saved = localStorage.getItem('pickle-tips-theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = (saved === 'light' || saved === 'dark') ? saved : (dark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (err) {}
+  })();
+</script>
+<style>
+  /* 스타일시트를 읽기 전 흰 화면이 번쩍이지 않도록 배경색만 먼저 칠합니다. */
+  html { background: #fbf9f4; }
+  html[data-theme="dark"] { background: #101310; }
+</style>
+<title>추억을 되살리다 — 운 온라인 · 민가이버의 피클 실전 팁 노트</title>
+<meta name="description" content="오래된 하드디스크에 묵혀 둔 2004년 게임 팬사이트 압축파일을 채팅방에 올렸더니, 인코딩과 용량 문제까지 알아서 정리해 폰에서 바로 여는 도감 미니앱으로 되살려 주었습니다.">
+<meta property="og:title" content="추억을 되살리다 — 운 온라인">
+<meta property="og:description" content="오래된 하드디스크에 묵혀 둔 2004년 게임 팬사이트 압축파일을 채팅방에 올렸더니, 인코딩과 용량 문제까지 알아서 정리해 폰에서 바로 여는 도감 미니앱으로 되살려 주었습니다.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥒</text></svg>">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header site-header--compact">
+  <div class="wrap">
+    <div class="header-row">
+      <p class="brand"><a href="../index.html">Pickle Tips</a> <span class="dot">·</span> 9편</p>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 바꾸기">
+        <span class="theme-toggle__icon" aria-hidden="true">🖥</span>
+        <span class="theme-toggle__label">시스템</span>
+      </button>
+    </div>
+    <p class="site-desc"><a href="../index.html">🥒 민가이버의 피클 실전 팁 노트</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="post">
+
+    <header class="post-head">
+      <div class="card-meta">
+        <span class="chip">미니앱</span>
+        <time datetime="2026-12-22">2026년 12월 22일</time>
+      </div>
+      <h1>추억을 되살리다 — 운 온라인</h1>
+      <p class="subtitle">22년 전 잠든 HTML·이미지 525개 zip 파일, 폰 속 미니앱으로 부활</p>
+    </header>
+
+    <div class="prose">
+      <p>오래된 하드디스크나 백업 폴더를 열면, 한때 정성 들여 만들었지만 지금은 열리지도 않는 옛 홈페이지 파일이 한 봉지씩 나옵니다. 2004년에 직접 만들어 쓰던 《운(雲) 온라인》 아이템보감도 그렇게 zip 파일 한 덩어리로 22년 동안 잠들어 있었습니다.</p>
+      <p>이번에는 그 압축파일을 채팅방에 그냥 올려 보았습니다. 옛날 한글 인코딩에 이미지가 525개, 게다가 요즘 휴대폰 화면에 맞추려면 손볼 곳이 한둘이 아니었는데, 몇 번 주고받는 사이에 폰에서 바로 열리는 도감 미니앱으로 되살아났습니다.</p>
+      <p>결과물은 누구나 열어서 구경하실 수 있습니다. → <a href="https://pickle.com/m/9xzPFTnr9JHjhLhjnmZSSQ" target="_blank" rel="noopener">운(雲) 온라인 아이템보감 체험하기</a></p>
+
+      <h2>zip 파일 하나, 채팅방에 던지면 끝</h2>
+      <p>압축파일 안에는 2004년에 만든 팬사이트의 아이템보감 페이지가 들어 있었습니다. HTML 6종에 CSS, 그리고 아이템 이미지 525개였습니다. 지금 보면 아주 투박한 구조지만, 그때는 이 안에 추억이 한가득 담겨 있었습니다.</p>
+      <p>따로 준비한 것은 아무것도 없었습니다. 파일을 올리면서 한마디만 던졌습니다.</p>
+      <p><code>"이 zip 파일을 폰에서 바로 여는 미니앱으로 되살려 줘"</code></p>
+      <p>그러면 나머지는 피클이 파일을 풀어 보고 구조를 파악해 화면으로 옮겨 줍니다. 오래된 파일이라도 일일이 뜯어보고 설명할 필요가 없습니다.</p>
+
+      <h2>첫 번째 고비: 22년 전 글자가 깨질 때</h2>
+      <p>옛날 국내 홈페이지는 대부분 EUC-KR(CP949) 방식으로 저장돼 있어, 요즘 환경에서 그대로 열면 한글이 깨진 글자로 바뀌어 버립니다. 2004년에 만든 페이지라면 십중팔구 이 문제를 만나게 됩니다.</p>
+      <p>이번에도 마찬가지였는데, 피클이 파일 안의 인코딩을 읽고 맞는 방식으로 자동 변환해 주어 한글이 제대로 나오도록 고쳐 주었습니다. 글자 깨짐을 하나하나 손으로 고치는 일은 하지 않아도 됐습니다.</p>
+
+      <h2>두 번째 고비: 이미지 525장, 폰에 맞게 가볍게</h2>
+      <p>휴대폰에서 여는 미니앱은 파일 수와 용량에 제한이 있습니다. HTML 6종에 이미지 525개를 그대로 옮기기에는 무거웠습니다. 그래서 피클이 손본 방법은 이랬습니다.</p>
+      <ul>
+        <li>아이템 이미지 525개를 아이콘으로 보기 좋은 80px 크기로 가볍게 줄였습니다.</li>
+        <li>HTML 6종과 CSS를 하나로 합쳐, 약 1.2MB짜리 단일 HTML 한 장으로 묶었습니다.</li>
+        <li>그 덕분에 페이지를 넘기지 않고 열자마자 바로 구동되는 도감 화면이 되었습니다.</li>
+      </ul>
+      <p>화면을 열고 아이템을 하나씩 눌러 보면 22년 전 그 도감이 그대로 살아 있습니다. → <a href="https://pickle.com/m/9xzPFTnr9JHjhLhjnmZSSQ" target="_blank" rel="noopener">운(雲) 온라인 아이템보감 체험하기</a></p>
+
+      <h2>되살아난 것, 그리고 아쉽게 놓친 것</h2>
+      <p>처음 링크를 열 때는 미니앱을 믿고 열 것인지 묻는 화면이 나올 수 있습니다. <strong>&ldquo;이 미니앱 신뢰하기&rdquo;</strong>를 한 번 누르고 나면 그다음부터는 바로 열립니다.</p>
+      <p>옛 사이트에는 아이템보감 말고도 자유게시판, 민첩계산 같은 ASP로 돌던 메뉴들이 있었습니다. 서버에서 돌던 기능은 압축파일만으로는 되살릴 수 없어 깔끔하게 정리했습니다. 그중 민첩계산(<code>min1.asp</code>)은 파일 자체가 압축파일에 없어서 아쉽게도 복원하지 못했습니다. 22년 만에 도감은 돌아왔지만 계산기는 다음 과제로 남아 있는 셈입니다.</p>
+
+      <h2>오래된 압축파일, 버리기 전에 한 번 올려 보세요</h2>
+      <p>오래된 홈페이지 파일은 요즘 브라우저에서 열리지 않거나 글자가 깨져서 그냥 버리기 쉽습니다. 하지만 파일 자체는 멀쩡한 경우가 많습니다. 작은 팁을 정리하면 이렇습니다.</p>
+      <ol>
+        <li>옛 사이트의 zip 파일을 찾아 채팅방에 그대로 올립니다.</li>
+        <li>&ldquo;폰에서 여는 미니앱으로 되살려 줘&rdquo;라고 한 줄만 덧붙입니다.</li>
+        <li>인코딩과 용량은 알아서 정리하니, 결과 화면을 열어 확인만 하면 됩니다.</li>
+        <li>서버에서 돌던 메뉴처럼 살릴 수 없는 부분은 솔직하게 알려 주니, 되살아난 부분만으로도 충분합니다.</li>
+      </ol>
+      <p>추억이 든 옛 페이지 하나쯤 있다면, 오늘 폰 속 미니앱으로 꺼내 보시길 권합니다.</p>
+
+      <div class="callout"><p>오늘 해 볼 일: 잠들어 있는 옛 홈페이지 zip 파일 하나를 찾아 채팅방에 올리고, &ldquo;폰에서 열 수 있는 미니앱으로 되살려 줘&rdquo;라고 부탁해 보세요.</p></div>
+    </div>
+
+    <nav class="post-nav">
+      <a class="btn" href="../index.html">← 글 목록으로</a>
+      <a class="btn primary" href="../posts/2026-12-21-grow-mini-app.html">쓰던 미니앱도 데이터 그대로, 말 한마디로 기능 추가 →</a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>민가이버의 피클 실전 팁 노트 · 2026년 12월 22일 발행</p>
+    <p>피클(AI 비서)을 직접 써 보며 남긴 기록입니다. 개인정보는 담지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+
+</body>
+</html>

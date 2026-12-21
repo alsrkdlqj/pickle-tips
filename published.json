@@ -41,6 +41,20 @@
   },
   "published": [
     {
+      "no": 9,
+      "tipId": "s_20261221_un_online_revive",
+      "date": "2026-12-22",
+      "slug": "revive-2004-web-archive",
+      "title": "추억을 되살리다 — 운 온라인",
+      "subtitle": "22년 전 잠든 HTML·이미지 525개 zip 파일, 폰 속 미니앱으로 부활",
+      "category": "미니앱",
+      "summary": "오래된 하드디스크에 묵혀 둔 2004년 게임 팬사이트 압축파일을 채팅방에 올렸더니, 인코딩과 용량 문제까지 알아서 정리해 폰에서 바로 여는 도감 미니앱으로 되살려 주었습니다.",
+      "tags": [],
+      "keywords": "",
+      "path": "posts/2026-12-22-revive-2004-web-archive.html",
+      "url": "https://alsrkdlqj.github.io/pickle-tips/posts/2026-12-22-revive-2004-web-archive.html"
+    },
+    {
       "no": 8,
       "tipId": "m_1796916451380",
       "date": "2026-12-21",

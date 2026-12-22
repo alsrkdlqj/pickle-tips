@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf9f4">
+<script>
+  // 저장된 테마를 화면이 그려지기 전에 적용해 깜빡임을 줄입니다.
+  (function () {
+    try {
+      var saved = localStorage.getItem('pickle-tips-theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = (saved === 'light' || saved === 'dark') ? saved : (dark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (err) {}
+  })();
+</script>
+<style>
+  /* 스타일시트를 읽기 전 흰 화면이 번쩍이지 않도록 배경색만 먼저 칠합니다. */
+  html { background: #fbf9f4; }
+  html[data-theme="dark"] { background: #101310; }
+</style>
+<title>미니앱 입력도 말이나 글로 한 번에 시키기 · 민가이버의 피클 실전 팁 노트</title>
+<meta name="description" content="화면을 열지 않아도, 말로 던져 두면 피클이 항목별로 정리해 넣어 줍니다.">
+<meta property="og:title" content="미니앱 입력도 말이나 글로 한 번에 시키기">
+<meta property="og:description" content="화면을 열지 않아도, 말로 던져 두면 피클이 항목별로 정리해 넣어 줍니다.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥒</text></svg>">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header site-header--compact">
+  <div class="wrap">
+    <div class="header-row">
+      <p class="brand"><a href="../index.html">Pickle Tips</a> <span class="dot">·</span> 10편</p>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 바꾸기">
+        <span class="theme-toggle__icon" aria-hidden="true">🖥</span>
+        <span class="theme-toggle__label">시스템</span>
+      </button>
+    </div>
+    <p class="site-desc"><a href="../index.html">🥒 민가이버의 피클 실전 팁 노트</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="post">
+
+    <header class="post-head" data-view-slug="mini-app-by-voice">
+      <div class="card-meta">
+        <span class="chip">미니앱</span>
+        <time datetime="2026-12-23">2026년 12월 23일</time>
+        <span class="view-count" data-view-count hidden>조회 <span class="view-count__n" data-view-count-n>0</span></span>
+      </div>
+      <h1>미니앱 입력도 말이나 글로 한 번에 시키기</h1>
+      <p class="subtitle">직접 탭해서 넣지 않고 채팅·음성으로 바로 반영</p>
+    </header>
+
+    <div class="prose">
+      <p>미니앱을 몇 개 만들어 두고 잘 쓰고 있어도, 막상 내용을 채우려면 조금 귀찮아질 때가 있어요. 앱을 열고, 칸을 찾아 누르고, 오타 없이 타이핑하는 과정이 생각보다 번거롭기 때문입니다.</p>
+
+      <p>특히 이동 중이거나 양손이 바쁠 때는 더 그렇습니다. 그럴 때는 화면을 열지 않고, 평소 대화하듯 채팅이나 음성으로 말만 던져 두면 됩니다.</p>
+
+      <h2>한 줄 소개</h2>
+      <p>만들어 둔 <strong>모든 미니앱</strong>은 내가 화면을 열어 직접 치지 않아도, 피클에게 카톡하듯 말하거나 음성으로 알려 주면 알아서 알맞은 칸에 정리해 넣어 줍니다.</p>
+
+      <h2>피클에게 이렇게 말하세요</h2>
+      <p>어느 미니앱에 무엇을 넣을지만 대충 알려 주면 됩니다. 문장을 예쁘게 다듬을 필요는 없어요.</p>
+      <ul>
+        <li><code>"메모장 장보기 목록에 두부랑 콩나물 넣어 줘"</code></li>
+        <li><code>"레시피북에 오늘 만든 깍두기 요리법 저장해 줘"</code></li>
+        <li><code>"단체 주문표에 OO 따뜻한 라떼, OO 아메리카노 추가해 줘"</code></li>
+      </ul>
+
+      <h2>실전 예시: 단체 주문표 정리하기</h2>
+      <p>여러 사람 주문을 한꺼번에 모을 때 특히 편합니다. 두서없이 불러 준 말도 피클이 같은 메뉴끼리 묶어 정리해 줍니다.</p>
+      <ul>
+        <li><strong>내가 말한 것</strong>: <code>"과장님 뜨건라떼, 국장님 뜨아, 팀장님 뜨아"</code></li>
+        <li><strong>피클이 미니앱에 넣은 결과</strong>:
+          <ul>
+            <li><strong>뜨아</strong> — 팀장님 · 국장님</li>
+            <li><strong>뜨건라떼</strong> — 과장님</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h2>이렇게 쓰면 더 편해요</h2>
+      <ol>
+        <li><strong>바쁠 때는 일단 던져 두기</strong> — 이동 중에는 음성이나 짧은 글로 대충 남겨 두고, 나중에 미니앱을 열어 정리된 화면만 확인하세요.</li>
+        <li><strong>수정도 같은 방식으로</strong> — 항목이 바뀌었으면 새로 고칠 필요 없이 <code>"아까 주문표에서 팀장님 거 아이스로 바꿔 줘"</code>처럼 말하면 됩니다.</li>
+        <li><strong>미니앱 이름만 콕 집어 주기</strong> — 앱이 여러 개일 때는 <code>"장보기 목록"</code>, <code>"단체 주문표"</code>처럼 이름 한마디를 붙여 주면 헷갈리지 않고 바로 반영돼요.</li>
+      </ol>
+
+      <div class="callout"><p>오늘 해 볼 일: 자주 쓰는 미니앱 하나를 골라, 화면을 여는 대신 채팅창에 <code>"(미니앱 이름)에 오늘 추가할 항목 넣어 줘"</code>라고 한 줄만 보내 보세요.</p></div>
+    </div>
+
+    <nav class="post-nav">
+      <a class="btn" href="../index.html">← 글 목록으로</a>
+      <a class="btn primary" href="../posts/2026-12-22-revive-2004-web-archive.html">추억을 되살리다 — 운 온라인 →</a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>민가이버의 피클 실전 팁 노트 · 2026년 12월 23일 발행</p>
+    <p>피클(AI 비서)을 직접 써 보며 남긴 기록입니다. 개인정보는 담지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+
+</body>
+</html>

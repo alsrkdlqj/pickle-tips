@@ -41,6 +41,20 @@
   },
   "published": [
     {
+      "no": 10,
+      "tipId": "m_1796914792523",
+      "date": "2026-12-23",
+      "slug": "mini-app-by-voice",
+      "title": "미니앱 입력도 말이나 글로 한 번에 시키기",
+      "subtitle": "직접 탭해서 넣지 않고 채팅·음성으로 바로 반영",
+      "category": "미니앱",
+      "summary": "화면을 열지 않아도, 말로 던져 두면 피클이 항목별로 정리해 넣어 줍니다.",
+      "tags": [],
+      "keywords": "",
+      "path": "posts/2026-12-23-mini-app-by-voice.html",
+      "url": "https://alsrkdlqj.github.io/pickle-tips/posts/2026-12-23-mini-app-by-voice.html"
+    },
+    {
       "no": 9,
       "tipId": "s_20261221_un_online_revive",
       "date": "2026-12-22",
@@ -188,15 +202,6 @@
     }
   ],
   "queue": [
-    {
-      "tipId": "m_1796914792523",
-      "slug": "mini-app-by-voice",
-      "title": "미니앱 입력도 말이나 글로 한 번에 시키기",
-      "subtitle": "직접 탭해서 넣지 않고 채팅·음성으로 바로 반영",
-      "category": "미니앱",
-      "summary": "화면을 열지 않아도, 말로 던져 두면 피클이 항목별로 정리해 넣어 줍니다.",
-      "notes": null
-    },
     {
       "tipId": "s_share_vs_copy_tip",
       "slug": "share-vs-copy",

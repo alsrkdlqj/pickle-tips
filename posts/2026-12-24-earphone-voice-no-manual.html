@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf9f4">
+<script>
+  // 저장된 테마를 화면이 그려지기 전에 적용해 깜빡임을 줄입니다.
+  (function () {
+    try {
+      var saved = localStorage.getItem('pickle-tips-theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = (saved === 'light' || saved === 'dark') ? saved : (dark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (err) {}
+  })();
+</script>
+<style>
+  /* 스타일시트를 읽기 전 흰 화면이 번쩍이지 않도록 배경색만 먼저 칠합니다. */
+  html { background: #fbf9f4; }
+  html[data-theme="dark"] { background: #101310; }
+</style>
+<title>이어폰으로 설명서 없이 바로 해결하기 · 민가이버의 피클 실전 팁 노트</title>
+<meta name="description" content="두꺼운 설명서를 뒤적일 필요 없이 이어폰으로 말로 물어가며 바로 해결하기. 꿀팁보다 로얄제리팁: 길게 눌러 피클 대화모드 한방에 연결.">
+<meta property="og:title" content="이어폰으로 설명서 없이 바로 해결하기">
+<meta property="og:description" content="두꺼운 설명서를 뒤적일 필요 없이 이어폰으로 말로 물어가며 바로 해결하기. 꿀팁보다 로얄제리팁: 길게 눌러 피클 대화모드 한방에 연결.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥒</text></svg>">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header site-header--compact">
+  <div class="wrap">
+    <div class="header-row">
+      <p class="brand"><a href="../index.html">Pickle Tips</a> <span class="dot">·</span> 11편</p>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 바꾸기">
+        <span class="theme-toggle__icon" aria-hidden="true">🖥</span>
+        <span class="theme-toggle__label">시스템</span>
+      </button>
+    </div>
+    <p class="site-desc"><a href="../index.html">🥒 민가이버의 피클 실전 팁 노트</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="post">
+
+    <header class="post-head" data-view-slug="earphone-voice-no-manual">
+      <div class="card-meta">
+        <span class="chip">음성 활용</span>
+        <time datetime="2026-12-24">2026년 12월 24일</time>
+        <span class="view-count" data-view-count hidden>조회 <span class="view-count__n" data-view-count-n>0</span></span>
+      </div>
+      <h1>이어폰으로 설명서 없이 바로 해결하기</h1>
+      <p class="subtitle">꿀팁보다 로얄제리팁 · 길게 눌러 피클 대화모드 한방에 연결</p>
+    </header>
+
+    <div class="prose">
+      <p>새 기기를 사거나 처음 보는 설정 화면을 열었을 때, 두꺼운 설명서를 처음부터 뒤적이거나 검색창을 오가며 찾느라 시간이 훌쩍 지나가는 일이 많습니다. 손에 무언가를 들고 있거나 화면을 계속 보기 어려울 때는 더 번거롭지요.</p>
+
+      <p>이럴 때는 설명서를 펼치는 대신 이어폰을 낀 채 말로 하나씩 물어가며 해결하는 편이 훨씬 빠릅니다. 오늘은 기본 팁과, 거기서 한 단계 더 뛰어오르는 방법까지 따로 나눠서 소개해 드릴게요.</p>
+
+      <h2>팁</h2>
+      <p><strong>이어폰으로 설명서 없이 바로 해결하기</strong></p>
+      <p>기기를 다루거나 설정을 바꾸다가 막힌 순간, 화면을 내려놓고 이어폰으로 지금 보이는 상황을 그대로 말로 전해 보세요. 모르는 용어나 버튼 이름만 읽어 줘도 다음 단계를 바로 짚어 줍니다.</p>
+      <ol>
+        <li><strong>막힌 상황 말하기</strong>: <code>"지금 화면에 이런 메뉴가 뜨는데 다음엔 뭘 눌러야 해?"</code>처럼 보이는 그대로 짧게 말합니다.</li>
+        <li><strong>한 단계씩 확인하기</strong>: 한꺼번에 길게 듣지 말고 <code>"눌렀어, 그다음은?"</code> 식으로 대화하며 따라가면 실수가 줄어듭니다.</li>
+        <li><strong>결과 바로 되묻기</strong>: 원하는 대로 안 되면 <code>"아까랑 달라졌는데 왜 이럴까?"</code> 하고 바로 원인부터 물어봅니다.</li>
+      </ol>
+      <ul>
+        <li>두 손이 자유롭지 않을 때도 작업을 멈추지 않고 해결할 수 있어요.</li>
+        <li>긴 설명서를 끝까지 읽는 대신 지금 나에게 필요한 단계만 딱 들을 수 있어요.</li>
+      </ul>
+
+      <h2>꿀팁보다 로얄제리팁</h2>
+      <div class="callout">
+        <p><strong>꿀팁보다 로얄제리팁 — 길게 눌러 피클 대화모드 한방에 연결</strong></p>
+        <p>이어폰 버튼을 길게 한 번 눌러 피클 음성 대화 모드가 곧바로 열리게 설정해 두면, 궁금한 게 떠오른 순간 바로 말로 질문할 수 있습니다.</p>
+        <p><strong>왜 꿀팁보다 로얄제리팁일까요?</strong> 보통의 팁이나 꿀팁은 앱을 연 뒤 더 잘 묻는 법에 그치지만, 이 방법은 <em>폰 잠금 해제 → 앱 찾기 → 앱 열기 → 글자 입력</em>이라는 번거로운 앞단계를 통째로 건너뛰고 이어폰 길게 누르기 한 번으로 바로 대화까지 직행하기 때문입니다.</p>
+      </div>
+
+      <h2>이렇게 써 보세요</h2>
+      <ul>
+        <li><strong>기본 음성 설정 연결</strong>: 스마트폰의 기본 음성 어시스턴트 설정에서 피클을 연결해 두면, 이어폰의 길게 누르기(음성 호출) 동작과 자연스럽게 이어집니다.</li>
+        <li><strong>짧은 문장으로 시작</strong>: 대화 모드가 열리면 <code>"방금 이 버튼 눌렀더니 안 되는데 확인해 줘"</code>처럼 바로 핵심만 던져 보세요.</li>
+      </ul>
+
+      <div class="callout">
+        <p>오늘 해 볼 일: 이어폰을 낀 채 길게 눌러 피클 대화 모드가 바로 열리는지 한 번 확인하고, 평소에 미뤄 둔 기기 설정 하나를 설명서 없이 말로 해결해 보세요.</p>
+      </div>
+    </div>
+
+    <nav class="post-nav">
+      <a class="btn" href="../index.html">← 글 목록으로</a>
+      <a class="btn primary" href="../posts/2026-12-23-mini-app-by-voice.html">미니앱 입력도 말이나 글로 한 번에 시키기 →</a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>민가이버의 피클 실전 팁 노트 · 2026년 12월 24일 발행</p>
+    <p>피클(AI 비서)을 직접 써 보며 남긴 기록입니다. 개인정보는 담지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+
+</body>
+</html>

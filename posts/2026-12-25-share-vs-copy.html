@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf9f4">
+<script>
+  // 저장된 테마를 화면이 그려지기 전에 적용해 깜빡임을 줄입니다.
+  (function () {
+    try {
+      var saved = localStorage.getItem('pickle-tips-theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = (saved === 'light' || saved === 'dark') ? saved : (dark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (err) {}
+  })();
+</script>
+<style>
+  /* 스타일시트를 읽기 전 흰 화면이 번쩍이지 않도록 배경색만 먼저 칠합니다. */
+  html { background: #fbf9f4; }
+  html[data-theme="dark"] { background: #101310; }
+</style>
+<title>미니앱 &#x27;공유&#x27;와 &#x27;복사&#x27;는 언제 무엇을 쓸까 · 민가이버의 피클 실전 팁 노트</title>
+<meta name="description" content="공유는 한 앱을 함께 쓰고, 복사는 상대만의 독립된 앱을 새로 만듭니다.">
+<meta property="og:title" content="미니앱 &#x27;공유&#x27;와 &#x27;복사&#x27;는 언제 무엇을 쓸까">
+<meta property="og:description" content="공유는 한 앱을 함께 쓰고, 복사는 상대만의 독립된 앱을 새로 만듭니다.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥒</text></svg>">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header site-header--compact">
+  <div class="wrap">
+    <div class="header-row">
+      <p class="brand"><a href="../index.html">Pickle Tips</a> <span class="dot">·</span> 12편</p>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 바꾸기">
+        <span class="theme-toggle__icon" aria-hidden="true">🖥</span>
+        <span class="theme-toggle__label">시스템</span>
+      </button>
+    </div>
+    <p class="site-desc"><a href="../index.html">🥒 민가이버의 피클 실전 팁 노트</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="post">
+
+    <header class="post-head" data-view-slug="share-vs-copy">
+      <div class="card-meta">
+        <span class="chip">미니앱</span>
+        <time datetime="2026-12-25">2026년 12월 25일</time>
+        <span class="view-count" data-view-count hidden>조회 <span class="view-count__n" data-view-count-n>0</span></span>
+      </div>
+      <h1>미니앱 &#x27;공유&#x27;와 &#x27;복사&#x27;는 언제 무엇을 쓸까</h1>
+      <p class="subtitle">같이 쓸 땐 공유, 각자 쓸 땐 복사</p>
+    </header>
+
+    <div class="prose">
+      <p>미니앱을 잘 만들어 두고 지인에게 건네려 할 때, 잠깐 멈칫하게 되는 순간이 있습니다. "이걸 그냥 공유하면 내 메모가 다 보이지 않나?" 혹은 "내가 나중에 고치면 저 사람 화면도 바뀌나?" 싶은 때죠.</p>
+
+      <p>미니앱을 다른 사람에게 넘기는 길은 크게 <strong>공유</strong>와 <strong>복사</strong> 두 가지입니다. 둘 중 무엇을 고르느냐에 따라 데이터도, 업데이트 방식도 완전히 달라집니다.</p>
+
+      <h2>1. 공유 vs 복사, 한눈에 비교하기</h2>
+      <p>기준은 아주 단순합니다. <strong>같이 쓸 때는 공유, 각자 따로 쓸 때는 복사</strong>입니다.</p>
+      <ul>
+        <li><strong>공유(<code>⋯ → 공유</code>)</strong>: 하나의 미니앱을 여러 사람이 실시간으로 함께 보고 수정합니다. 내가 화면을 고치면 상대 화면에도 바로 반영됩니다. 가족 일정표, 단체 주문표, 여행 동선, 공유 메모장처럼 한 판을 같이 채울 때 딱 맞습니다.</li>
+        <li><strong>복사(새 사본 만들기)</strong>: 내 기록은 전혀 섞이지 않고, 상대만의 독립된 미니앱이 새로 생깁니다. 상대가 자기 기록만 쌓거나 자기 입맛대로 자유롭게 고쳐 쓸 수 있습니다. 내 메모장, 개인 체크리스트처럼 각자 따로 쓸 때 어울립니다.</li>
+      </ul>
+
+      <h2>2. 피클에게 이렇게 말하세요</h2>
+      <p>일일이 파일을 찾거나 설명을 길게 적을 필요가 없습니다. 처음 한 번만 정확하게 말해 두면, 두 번째부터는 한 줄로 끝납니다.</p>
+      <ul>
+        <li><strong>처음 보낼 때</strong>: <code>"OO님께 [미니앱 이름] 공유가 아닌 복사 형식으로 보내 주고, 설치할 수 있도록 안내해 줘."</code></li>
+        <li><strong>두 번째부터는 짧게</strong>: <code>"OO님께 복사"</code></li>
+      </ul>
+
+      <h2>3. 받는 쪽에서 바로 안 열릴 때 한 줄</h2>
+      <p>사본을 받은 쪽에서 파일만 덩그러니 올라오고 미니앱으로 등록이 안 될 때도 있습니다. 그럴 때는 파일 형식에 맞춰 아래 한 줄만 붙여 보내면 됩니다.</p>
+      <ol>
+        <li><strong><code>.html</code> 파일 하나일 때</strong>: <code>"방금 받은 파일로 내 미니앱 새로 만들어 줘."</code></li>
+        <li><strong><code>.zip</code> 묶음 파일일 때</strong>: <code>"받은 zip 파일 풀어서 내 미니앱으로 새로 등록해 줘."</code></li>
+      </ol>
+
+      <h2>4. 핵심 팁</h2>
+      <p>어떻게 쓰는지 내가 길게 설명하려 애쓰지 않아도 됩니다. 보낼 때 사용법과 등록 방법까지 피클이 함께 건네게 하면, 받는 분도 자기 피클에게 바로 물어보며 훨씬 수월하게 시작할 수 있습니다.</p>
+
+      <div class="callout"><p>오늘 해 볼 일: 내 보관함에서 혼자 쓰기 아까운 미니앱 하나를 골라, 지인 피클에게 <code>"OO님께 이 미니앱 공유 말고 복사 형식으로 보내 주고 안내해 줘"</code>라고 한 번 시켜 보세요.</p></div>
+    </div>
+
+    <nav class="post-nav">
+      <a class="btn" href="../index.html">← 글 목록으로</a>
+      <a class="btn primary" href="../posts/2026-12-24-earphone-voice-no-manual.html">설명서 대신 말로 끝! 피클 음성 통화 활용법 →</a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>민가이버의 피클 실전 팁 노트 · 2026년 12월 25일 발행</p>
+    <p>피클(AI 비서)을 직접 써 보며 남긴 기록입니다. 개인정보는 담지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+
+</body>
+</html>

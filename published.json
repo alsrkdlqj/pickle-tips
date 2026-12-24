@@ -41,6 +41,20 @@
   },
   "published": [
     {
+      "no": 12,
+      "tipId": "s_share_vs_copy_tip",
+      "date": "2026-12-25",
+      "slug": "share-vs-copy",
+      "title": "미니앱 '공유'와 '복사'는 언제 무엇을 쓸까",
+      "subtitle": "같이 쓸 땐 공유, 각자 쓸 땐 복사",
+      "category": "미니앱",
+      "summary": "공유는 한 앱을 함께 쓰고, 복사는 상대만의 독립된 앱을 새로 만듭니다.",
+      "tags": [],
+      "keywords": "",
+      "path": "posts/2026-12-25-share-vs-copy.html",
+      "url": "https://alsrkdlqj.github.io/pickle-tips/posts/2026-12-25-share-vs-copy.html"
+    },
+    {
       "no": 11,
       "tipId": "s_20261223_earphone_voice",
       "date": "2026-12-24",
@@ -216,15 +230,6 @@
     }
   ],
   "queue": [
-    {
-      "tipId": "s_share_vs_copy_tip",
-      "slug": "share-vs-copy",
-      "title": "미니앱 '공유'와 '복사'는 언제 무엇을 쓸까",
-      "subtitle": "같이 쓸 땐 공유, 각자 쓸 땐 복사",
-      "category": "미니앱",
-      "summary": "공유는 한 앱을 함께 쓰고, 복사는 상대만의 독립된 앱을 새로 만듭니다.",
-      "notes": null
-    },
     {
       "tipId": "m_1796916203442",
       "slug": "trip-on-one-screen",

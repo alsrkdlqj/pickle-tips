@@ -41,6 +41,23 @@
   },
   "published": [
     {
+      "no": 13,
+      "tipId": "manual-onewon-ledger",
+      "date": "2026-12-25",
+      "slug": "onewon-ledger",
+      "title": "가계부 앱 쓰다 매번 포기하는 이유 — 1원도 안 틀리는 「1원 가계부」",
+      "subtitle": "20년 복식부기 노하우를 그대로 담은 피클 미니앱",
+      "category": "미니앱",
+      "summary": "통장 잔액과 안 맞고 카드값까지 지출로 잡혀 포기했던 분들을 위해 만든 복식부기 미니앱 「1원 가계부」 소개와 바로 쓰기 링크.",
+      "tags": [
+        "가계부",
+        "미니앱"
+      ],
+      "keywords": "1원 가계부 가계부 복식부기 통장 카드 저축률 재무상태표 손익계산서",
+      "path": "posts/2026-12-25-onewon-ledger.html",
+      "url": "https://alsrkdlqj.github.io/pickle-tips/posts/2026-12-25-onewon-ledger.html"
+    },
+    {
       "no": 12,
       "tipId": "s_share_vs_copy_tip",
       "date": "2026-12-25",

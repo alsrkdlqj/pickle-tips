@@ -41,6 +41,20 @@
   },
   "published": [
     {
+      "no": 14,
+      "tipId": "m_1796916203442",
+      "date": "2026-12-27",
+      "slug": "trip-on-one-screen",
+      "title": "장거리 출장·하루 동선을 미니앱 하나로 끝내기",
+      "subtitle": "기차표 시각·지하철 경로·식당 메뉴까지 한 화면에",
+      "category": "미니앱",
+      "summary": "이동 중에 채팅을 뒤지지 않아도, 하루 동선이 한 화면에 정리됩니다.",
+      "tags": [],
+      "keywords": "",
+      "path": "posts/2026-12-27-trip-on-one-screen.html",
+      "url": "https://alsrkdlqj.github.io/pickle-tips/posts/2026-12-27-trip-on-one-screen.html"
+    },
+    {
       "no": 13,
       "tipId": "manual-onewon-ledger",
       "date": "2026-12-25",
@@ -247,15 +261,6 @@
     }
   ],
   "queue": [
-    {
-      "tipId": "m_1796916203442",
-      "slug": "trip-on-one-screen",
-      "title": "장거리 출장·하루 동선을 미니앱 하나로 끝내기",
-      "subtitle": "기차표 시각·지하철 경로·식당 메뉴까지 한 화면에",
-      "category": "미니앱",
-      "summary": "이동 중에 채팅을 뒤지지 않아도, 하루 동선이 한 화면에 정리됩니다.",
-      "notes": "식별 가능한 장소·행사명이 보이는 예시 이미지는 가리거나 새로 만든 뒤 사용한다."
-    },
     {
       "tipId": "s_1796803038062_f2nk",
       "slug": "pin-in-library",

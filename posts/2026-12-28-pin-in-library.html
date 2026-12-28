@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf9f4">
+<script>
+  // 저장된 테마를 화면이 그려지기 전에 적용해 깜빡임을 줄입니다.
+  (function () {
+    try {
+      var saved = localStorage.getItem('pickle-tips-theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = (saved === 'light' || saved === 'dark') ? saved : (dark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (err) {}
+  })();
+</script>
+<style>
+  /* 스타일시트를 읽기 전 흰 화면이 번쩍이지 않도록 배경색만 먼저 칠합니다. */
+  html { background: #fbf9f4; }
+  html[data-theme="dark"] { background: #101310; }
+</style>
+<title>대화에 묻히지 않게 미니앱으로 고정해 두기 · 민가이버의 피클 실전 팁 노트</title>
+<meta name="description" content="중요한 내용은 채팅에 두지 말고 보관함에 미니앱으로 남겨 둡니다.">
+<meta property="og:title" content="대화에 묻히지 않게 미니앱으로 고정해 두기">
+<meta property="og:description" content="중요한 내용은 채팅에 두지 말고 보관함에 미니앱으로 남겨 둡니다.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥒</text></svg>">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header site-header--compact">
+  <div class="wrap">
+    <div class="header-row">
+      <p class="brand"><a href="../index.html">Pickle Tips</a> <span class="dot">·</span> 15편</p>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 바꾸기">
+        <span class="theme-toggle__icon" aria-hidden="true">🖥</span>
+        <span class="theme-toggle__label">시스템</span>
+      </button>
+    </div>
+    <p class="site-desc"><a href="../index.html">🥒 민가이버의 피클 실전 팁 노트</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="post">
+
+    <header class="post-head" data-view-slug="pin-in-library">
+      <div class="card-meta">
+        <span class="chip">미니앱</span>
+        <time datetime="2026-12-28">2026년 12월 28일</time>
+        <span class="view-count" data-view-count hidden>조회 <span class="view-count__n" data-view-count-n>0</span></span>
+      </div>
+      <h1>대화에 묻히지 않게 미니앱으로 고정해 두기</h1>
+      <p class="subtitle">출장 동선·일정·체크리스트를 1초 만에 꺼내 보기</p>
+    </header>
+
+    <div class="prose">
+      <p>피클과 대화를 나누다 보면 정말 중요한 내용이 어느새 위로 밀려 올라갑니다. 아까 정리해 둔 지하철 경로나 기차 시간, 저장해 둔 레시피, 마음에 드는 문장을 다시 보려면 채팅을 한참 위로 올려야 하지요.</p>
+
+      <p>그럴 때는 그 내용을 <strong>미니앱으로 만들어 보관함에 넣어 두세요</strong>. 대화가 아무리 길어져도 보관함의 미니앱 탭에는 그대로 남아 있어서, 이동 중에도 1초 만에 꺼내 볼 수 있습니다.</p>
+
+      <h2>한 줄 소개</h2>
+      <p>레시피, 좋은 문장, 길찾기처럼 자주 다시 보게 되는 내용은 채팅에 두지 말고 <strong>미니앱으로 만들어 보관함에 고정</strong>해 두는 방식입니다.</p>
+      <p>대화를 위로 올려 찾을 필요 없이, 보관함 탭에서 꺼내 한 화면으로 바로 보면 됩니다.</p>
+
+      <h2>피클에게 이렇게 말하세요</h2>
+      <p>길게 설명하지 말고, 담고 싶은 내용과 "보관함에 넣어 줘"만 붙이면 됩니다.</p>
+      <ul>
+        <li><code>"오늘 나들이 일정이랑 지하철 경로를 미니앱으로 만들어서 보관함에 넣어 줘"</code></li>
+        <li><code>"이 대화 표현들 '좋은 대화' 미니앱에 저장해 줘"</code></li>
+        <li><code>"이번 주말 여행 숙소랑 동선 한눈에 보는 미니앱 만들어 줘"</code></li>
+        <li><code>"자주 까먹는 체크리스트 미니앱 하나 띄워 줘"</code></li>
+      </ul>
+
+      <h2>왜 보관함에 두면 좋을까요</h2>
+      <p>피클과 대화를 계속하다 보면 지하철 경로, 기차 시간, 식당 위치처럼 꼭 필요한 내용이 금방 위로 밀려 올라갑니다. 그때마다 대화 기록을 뒤지면 시간이 오래 걸리지요.</p>
+      <ul>
+        <li><strong>대화가 밀려도 그대로</strong> — 채팅을 위로 올려 찾는 대신, 보관함에 고정해 둔 미니앱을 열면 끝입니다.</li>
+        <li><strong>이동 중에도 1초 만에</strong> — 한 화면에 정리된 내용을 한 손으로 바로 꺼내 볼 수 있습니다.</li>
+        <li><strong>자주 보는 것만 모아서</strong> — 출장 동선, 일정, 체크리스트처럼 반복해서 꺼내 보는 것들을 미니앱 하나씩으로 남겨 두면 보관함이 나만의 팁 노트가 됩니다.</li>
+      </ul>
+
+      <h2>꺼내 보고, 정리하기</h2>
+      <ol>
+        <li><strong>꺼내 보기</strong> — 만든 미니앱은 앱 보관함(미니앱 탭 목록)에 계속 남아 있어, 대화가 아무리 밀려도 바로 열 수 있습니다.</li>
+        <li><strong>일정이 끝나면 정리</strong> — 출장이나 나들이가 끝나 필요 없어진 미니앱은 <code>"그 미니앱 삭제해 줘"</code>라고 말하면 깔끔하게 정리됩니다.</li>
+        <li><strong>다시 쓰고 싶을 때</strong> — 같은 내용이 또 필요해지면 말 한 줄로 다시 만들어 보관함에 넣으면 됩니다.</li>
+      </ol>
+
+      <div class="callout"><p>오늘 해 볼 일: 대화에서 다시 보고 싶은 내용 하나를 골라, 피클에게 <code>"이 내용 미니앱으로 만들어서 보관함에 넣어 줘"</code>라고 한 줄만 보내 보세요.</p></div>
+    </div>
+
+    <nav class="post-nav">
+      <a class="btn" href="../index.html">← 글 목록으로</a>
+      <a class="btn primary" href="../posts/2026-12-27-trip-on-one-screen.html">장거리 출장·하루 동선을 미니앱 하나로 끝내기 →</a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>민가이버의 피클 실전 팁 노트 · 2026년 12월 28일 발행</p>
+    <p>피클(AI 비서)을 직접 써 보며 남긴 기록입니다. 개인정보는 담지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+
+</body>
+</html>

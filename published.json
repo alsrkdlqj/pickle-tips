@@ -41,6 +41,20 @@
   },
   "published": [
     {
+      "no": 16,
+      "tipId": "m_1796917085814",
+      "date": "2026-12-29",
+      "slug": "screenshot-debug",
+      "title": "오류 날 땐 스크린샷 한 장이면 만사 OK",
+      "subtitle": "구구절절 설명할 필요 없이 화면 캡처만 툭 던지기",
+      "category": "문제 해결",
+      "summary": "에러 화면을 길게 설명하는 대신 사진 한 장으로 원인부터 수정까지 맡깁니다.",
+      "tags": [],
+      "keywords": "",
+      "path": "posts/2026-12-29-screenshot-debug.html",
+      "url": "https://alsrkdlqj.github.io/pickle-tips/posts/2026-12-29-screenshot-debug.html"
+    },
+    {
       "no": 15,
       "tipId": "s_1796803038062_f2nk",
       "date": "2026-12-28",
@@ -275,15 +289,6 @@
     }
   ],
   "queue": [
-    {
-      "tipId": "m_1796917085814",
-      "slug": "screenshot-debug",
-      "title": "오류 날 땐 스크린샷 한 장이면 만사 OK",
-      "subtitle": "구구절절 설명할 필요 없이 화면 캡처만 툭 던지기",
-      "category": "문제 해결",
-      "summary": "에러 화면을 길게 설명하는 대신 사진 한 장으로 원인부터 수정까지 맡깁니다.",
-      "notes": null
-    },
     {
       "tipId": "m_1796916889049",
       "slug": "numbers-to-charts",

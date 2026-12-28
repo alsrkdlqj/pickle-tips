@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf9f4">
+<script>
+  // 저장된 테마를 화면이 그려지기 전에 적용해 깜빡임을 줄입니다.
+  (function () {
+    try {
+      var saved = localStorage.getItem('pickle-tips-theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = (saved === 'light' || saved === 'dark') ? saved : (dark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (err) {}
+  })();
+</script>
+<style>
+  /* 스타일시트를 읽기 전 흰 화면이 번쩍이지 않도록 배경색만 먼저 칠합니다. */
+  html { background: #fbf9f4; }
+  html[data-theme="dark"] { background: #101310; }
+</style>
+<title>오류 날 땐 스크린샷 한 장이면 만사 OK · 민가이버의 피클 실전 팁 노트</title>
+<meta name="description" content="에러 화면을 길게 설명하는 대신 사진 한 장으로 원인부터 수정까지 맡깁니다.">
+<meta property="og:title" content="오류 날 땐 스크린샷 한 장이면 만사 OK">
+<meta property="og:description" content="에러 화면을 길게 설명하는 대신 사진 한 장으로 원인부터 수정까지 맡깁니다.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥒</text></svg>">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header site-header--compact">
+  <div class="wrap">
+    <div class="header-row">
+      <p class="brand"><a href="../index.html">Pickle Tips</a> <span class="dot">·</span> 16편</p>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 바꾸기">
+        <span class="theme-toggle__icon" aria-hidden="true">🖥</span>
+        <span class="theme-toggle__label">시스템</span>
+      </button>
+    </div>
+    <p class="site-desc"><a href="../index.html">🥒 민가이버의 피클 실전 팁 노트</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="post">
+
+    <header class="post-head" data-view-slug="screenshot-debug">
+      <div class="card-meta">
+        <span class="chip">문제 해결</span>
+        <time datetime="2026-12-29">2026년 12월 29일</time>
+        <span class="view-count" data-view-count hidden>조회 <span class="view-count__n" data-view-count-n>0</span></span>
+      </div>
+      <h1>오류 날 땐 스크린샷 한 장이면 만사 OK</h1>
+      <p class="subtitle">구구절절 설명할 필요 없이 화면 캡처만 툭 던지기</p>
+    </header>
+
+    <div class="prose">
+      <p>쓰던 미니앱 화면이 이상하게 나오거나 버튼이 눌리지 않을 때, 어디가 어떻게 잘못됐는지 말로 길게 설명하려면 막막합니다. "그 화면에서 두 번째 버튼이 안 되는데, 그러니까 그게…" 하고 적다 보면 정작 중요한 부분이 빠지기 일쑤지요.</p>
+
+      <p>그럴 때는 설명을 접고 <strong>오류가 난 화면을 캡처해서 사진 한 장만</strong> 올려 주세요. 피클이 사진을 직접 보고 원인을 찾아 고쳐 줍니다.</p>
+
+      <h2>한 줄 소개</h2>
+      <p>미니앱이나 만들던 프로그램에서 오류가 나거나 화면이 이상하게 나올 때, 무슨 에러인지 길게 쓰지 마시고 <strong>오류 화면 스크린샷 한 장만</strong> 채팅방에 올려 주시면 피클이 바로 원인을 찾아 고쳐 줍니다.</p>
+
+      <h2>피클에게 이렇게 말하세요</h2>
+      <p>오류 화면을 찍어 올리면서 한 줄만 붙이면 충분합니다. 사진만 툭 던져도 됩니다.</p>
+      <ul>
+        <li>버튼이 안 눌릴 때 — 캡처 사진을 올리며 <code>"이 버튼이 안 눌려, 고쳐 줘"</code></li>
+        <li>글자가 잘려 보일 때 — 화면 사진을 올리며 <code>"글자가 잘려 보여, 한눈에 다 보이게 해 줘"</code></li>
+        <li>에러 메시지가 떴을 때 — 그 화면을 찍어 올리며 <code>"이거 왜 안 되는지 봐 줘"</code></li>
+      </ul>
+
+      <h2>스크린샷 한 장이면 되는 이유</h2>
+      <p>스크린샷 속에는 어떤 버튼을 눌렀는지, 어떤 에러 문구가 떴는지가 고스란히 담겨 있습니다. 피클은 그 문구와 화면 상태를 직접 읽고, 원인 파악부터 수정, 다시 반영하는 일까지 한 번에 처리합니다.</p>
+      <ul>
+        <li><strong>설명이 짧아집니다</strong> — 길게 상황을 적지 않아도 사진 한 장으로 전달이 끝납니다.</li>
+        <li><strong>찍는 대로 전달됩니다</strong> — 눈에 보이는 그대로를 읽기 때문에, 말로 옮기다 빠지는 부분이 없습니다.</li>
+        <li><strong>미니앱이든 프로그램이든</strong> — 화면이 뜨는 것이면 오류 화면 캡처를 그대로 넘기면 됩니다.</li>
+      </ul>
+
+      <h2>찍을 때 챙길 것</h2>
+      <ol>
+        <li><strong>오류 문구가 보이게</strong> — 에러 메시지가 작게 떠 있으면 그 부분까지 화면에 들어오게 찍어 주세요.</li>
+        <li><strong>화면 전체를 한 장에</strong> — 문제가 난 화면과 눌렀던 버튼이 함께 보이면 좋습니다.</li>
+        <li><strong>다 고친 뒤에는 정리까지</strong> — 확인하느라 찍은 큰 테스트 영상이나 캡처 사진은 <code>"오늘 동영상 지워 줘"</code> 한마디면 깔끔하게 정리됩니다.</li>
+      </ol>
+
+      <div class="callout"><p>오늘 해 볼 일: 지금 화면에서 이상하거나 안 눌리는 곳을 한 장 찍어, 피클에게 사진과 함께 <code>"이거 봐 주고 고쳐 줘"</code>라고 한 줄만 보내 보세요.</p></div>
+    </div>
+
+    <nav class="post-nav">
+      <a class="btn" href="../index.html">← 글 목록으로</a>
+      <a class="btn primary" href="../posts/2026-12-28-pin-in-library.html">대화에 묻히지 않게 미니앱으로 고정해 두기 →</a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>민가이버의 피클 실전 팁 노트 · 2026년 12월 29일 발행</p>
+    <p>피클(AI 비서)을 직접 써 보며 남긴 기록입니다. 개인정보는 담지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+
+</body>
+</html>

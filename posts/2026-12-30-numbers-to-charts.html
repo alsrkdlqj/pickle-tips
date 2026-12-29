@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf9f4">
+<script>
+  // 저장된 테마를 화면이 그려지기 전에 적용해 깜빡임을 줄입니다.
+  (function () {
+    try {
+      var saved = localStorage.getItem('pickle-tips-theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = (saved === 'light' || saved === 'dark') ? saved : (dark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (err) {}
+  })();
+</script>
+<style>
+  /* 스타일시트를 읽기 전 흰 화면이 번쩍이지 않도록 배경색만 먼저 칠합니다. */
+  html { background: #fbf9f4; }
+  html[data-theme="dark"] { background: #101310; }
+</style>
+<title>숫자만 던져 주면 그래프·차트도 척척 · 민가이버의 피클 실전 팁 노트</title>
+<meta name="description" content="표나 캡처 사진, 간단한 조건만으로 그래프 이미지나 차트 미니앱을 만들어 줍니다.">
+<meta property="og:title" content="숫자만 던져 주면 그래프·차트도 척척">
+<meta property="og:description" content="표나 캡처 사진, 간단한 조건만으로 그래프 이미지나 차트 미니앱을 만들어 줍니다.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥒</text></svg>">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header site-header--compact">
+  <div class="wrap">
+    <div class="header-row">
+      <p class="brand"><a href="../index.html">Pickle Tips</a> <span class="dot">·</span> 17편</p>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 바꾸기">
+        <span class="theme-toggle__icon" aria-hidden="true">🖥</span>
+        <span class="theme-toggle__label">시스템</span>
+      </button>
+    </div>
+    <p class="site-desc"><a href="../index.html">🥒 민가이버의 피클 실전 팁 노트</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="post">
+
+    <header class="post-head" data-view-slug="numbers-to-charts">
+      <div class="card-meta">
+        <span class="chip">데이터</span>
+        <time datetime="2026-12-30">2026년 12월 30일</time>
+        <span class="view-count" data-view-count hidden>조회 <span class="view-count__n" data-view-count-n>0</span></span>
+      </div>
+      <h1>숫자만 던져 주면 그래프·차트도 척척</h1>
+      <p class="subtitle">엑셀 차트 만지느라 씨름할 필요 없이</p>
+    </header>
+
+    <div class="prose">
+      <p>엑셀을 열어 데이터 범위를 잡고 차트 종류를 고르고… 숫자 몇 개를 그림으로 바꾸려면 괜히 시간이 훅 갑니다. 표는 이미 손에 있는데 막대 하나 세우는 일이 번거롭지요.</p>
+
+      <p>그럴 때는 정리하려 애쓰지 말고 <strong>표나 캡처 사진, 또는 한 줄 조건만</strong> 피클에게 던져 보세요. 한눈에 보기 편한 그래프 그림이든, 눌러 볼 수 있는 차트 화면이든 알아서 그려 줍니다.</p>
+
+      <h2>한 줄 소개</h2>
+      <p>숫자가 잔뜩 적힌 표나 캡처 사진, 혹은 간단한 조건만 알려 주면 피클이 데이터를 모아 <strong>깔끔한 그래프 이미지</strong>나 <strong>눌러 볼 수 있는 차트 미니앱</strong>으로 그려 줍니다.</p>
+
+      <h2>피클에게 이렇게 말하세요</h2>
+      <ul>
+        <li><strong>시세·흐름 확인</strong> — <code>"관심 있는 ETF 종목 최근 1년 흐름 그래프로 그려 줘"</code></li>
+        <li><strong>내 데이터 시각화</strong> — 표나 영수증 사진을 올리며 <code>"이거 월별 합계 막대그래프로 정리해 줘"</code></li>
+        <li><strong>시뮬레이션</strong> — <code>"매달 50만 원씩 10년 적립하면 자산이 어떻게 늘어나는지 그래프로 보여 줘"</code></li>
+      </ul>
+
+      <h2>그림 한 장이냐, 차트 화면이냐</h2>
+      <p>보려는 목적에 따라 두 가지로 받을 수 있습니다.</p>
+      <ul>
+        <li><strong>그래프 이미지(.png)</strong> — 보고서나 자료에 바로 넣을 사진 한 장이 필요할 때.</li>
+        <li><strong>차트 미니앱</strong> — 수시로 꺼내 비교하거나, 화면을 누르며 살펴볼 때.</li>
+      </ul>
+
+      <h2>활용 팁</h2>
+      <ol>
+        <li><strong>색·강조도 말로</strong> — 색깔이나 강조하고 싶은 구간, 기준선 표시도 말로 덧붙이면 바로 다시 그려 줍니다.</li>
+        <li><strong>표는 사진 그대로</strong> — 손으로 옮겨 적지 말고 표 화면을 캡처해서 올리면 됩니다.</li>
+        <li><strong>보고서용은 이미지로, 계속 볼 건 미니앱으로</strong> — 용도에 맞게 골라 받으면 편합니다.</li>
+      </ol>
+
+      <div class="callout"><p>오늘 해 볼 일: 지금 눈앞에 있는 숫자(관심 종목 흐름이나 표 한 장)를 피클에게 건네고 <code>"그래프로 그려 줘"</code> 한 줄만 보내 보세요.</p></div>
+    </div>
+
+    <nav class="post-nav">
+      <a class="btn" href="../index.html">← 글 목록으로</a>
+      <a class="btn primary" href="../posts/2026-12-29-screenshot-debug.html">오류 날 땐 스크린샷 한 장이면 만사 OK →</a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>민가이버의 피클 실전 팁 노트 · 2026년 12월 30일 발행</p>
+    <p>피클(AI 비서)을 직접 써 보며 남긴 기록입니다. 개인정보는 담지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+
+</body>
+</html>

@@ -41,6 +41,20 @@
   },
   "published": [
     {
+      "no": 17,
+      "tipId": "m_1796916889049",
+      "date": "2026-12-30",
+      "slug": "numbers-to-charts",
+      "title": "숫자만 던져 주면 그래프·차트도 척척",
+      "subtitle": "엑셀 차트 만지느라 씨름할 필요 없이",
+      "category": "데이터",
+      "summary": "표나 캡처 사진, 간단한 조건만으로 그래프 이미지나 차트 미니앱을 만들어 줍니다.",
+      "tags": [],
+      "keywords": "",
+      "path": "posts/2026-12-30-numbers-to-charts.html",
+      "url": "https://alsrkdlqj.github.io/pickle-tips/posts/2026-12-30-numbers-to-charts.html"
+    },
+    {
       "no": 16,
       "tipId": "m_1796917085814",
       "date": "2026-12-29",
@@ -289,15 +303,6 @@
     }
   ],
   "queue": [
-    {
-      "tipId": "m_1796916889049",
-      "slug": "numbers-to-charts",
-      "title": "숫자만 던져 주면 그래프·차트도 척척",
-      "subtitle": "엑셀 차트 만지느라 씨름할 필요 없이",
-      "category": "데이터",
-      "summary": "표나 캡처 사진, 간단한 조건만으로 그래프 이미지나 차트 미니앱을 만들어 줍니다.",
-      "notes": "종목명·기관명은 일반화한다."
-    },
     {
       "tipId": "m_1796917856770",
       "slug": "diary-with-pickle",

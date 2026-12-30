@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf9f4">
+<script>
+  // 저장된 테마를 화면이 그려지기 전에 적용해 깜빡임을 줄입니다.
+  (function () {
+    try {
+      var saved = localStorage.getItem('pickle-tips-theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = (saved === 'light' || saved === 'dark') ? saved : (dark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (err) {}
+  })();
+</script>
+<style>
+  /* 스타일시트를 읽기 전 흰 화면이 번쩍이지 않도록 배경색만 먼저 칠합니다. */
+  html { background: #fbf9f4; }
+  html[data-theme="dark"] { background: #101310; }
+</style>
+<title>작심삼일이던 일기를 피클과 같이 쓰기 · 민가이버의 피클 실전 팁 노트</title>
+<meta name="description" content="백지를 채우는 대신, 피클이 모아 둔 하루에 한 마디만 얹으면 일기가 됩니다.">
+<meta property="og:title" content="작심삼일이던 일기를 피클과 같이 쓰기">
+<meta property="og:description" content="백지를 채우는 대신, 피클이 모아 둔 하루에 한 마디만 얹으면 일기가 됩니다.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥒</text></svg>">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header site-header--compact">
+  <div class="wrap">
+    <div class="header-row">
+      <p class="brand"><a href="../index.html">Pickle Tips</a> <span class="dot">·</span> 18편</p>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 바꾸기">
+        <span class="theme-toggle__icon" aria-hidden="true">🖥</span>
+        <span class="theme-toggle__label">시스템</span>
+      </button>
+    </div>
+    <p class="site-desc"><a href="../index.html">🥒 민가이버의 피클 실전 팁 노트</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="post">
+
+    <header class="post-head" data-view-slug="diary-with-pickle">
+      <div class="card-meta">
+        <span class="chip">일상</span>
+        <time datetime="2026-12-31">2026년 12월 31일</time>
+        <span class="view-count" data-view-count hidden>조회 <span class="view-count__n" data-view-count-n>0</span></span>
+      </div>
+      <h1>작심삼일이던 일기를 피클과 같이 쓰기</h1>
+      <p class="subtitle">오늘 한 이야기·일정으로 피클이 먼저 초안을 잡아 둡니다</p>
+    </header>
+
+    <div class="prose">
+      <p>일기장을 새로 사서 며칠은 꼬박꼬박 쓰다가, 하루 빠지고 나면 그다음 날부터는 아예 펼치지 않게 됩니다. 하루가 끝나면 지쳐서, 빈 백지를 마주하고 첫 문장을 쓰는 일이 제일 번거롭기 때문이지요.</p>
+
+      <p>그렇다면 백지를 혼자 채우려 하지 말고, <strong>오늘 나눈 대화와 다녀온 일정, 처리한 일을 모아 일기 초안부터 써 달라고</strong> 피클에게 맡겨 보세요. 남은 한 줄만 얹으면 그날의 기록이 완성됩니다.</p>
+
+      <h2>한 줄 소개</h2>
+      <p>혼자 쓰려면 번거로운 일기도, 오늘 나눈 대화·다녀온 일정·처리한 일을 모아 초안을 잡아 달라고 하면 매일 손쉽게 기록이 남습니다.</p>
+
+      <h2>피클에게 이렇게 말하세요</h2>
+      <ul>
+        <li><strong>매일 밤 초안 받기</strong> — <code>"매일 밤 10시에 오늘 나눈 이야기랑 일정 모아서 일기 초안 써 줘"</code></li>
+        <li><strong>일기장 미니앱 만들기</strong> — <code>"내가 매일 쓰는 일기 모아 볼 수 있게 일기장 미니앱 하나 만들어 줘"</code></li>
+      </ul>
+
+      <h2>이렇게 시켜 보세요</h2>
+      <ul>
+        <li><strong>매일 밤 초안 + 한 줄 질문</strong> — <code>"매일 밤 10시에 오늘 나눈 대화랑 일정 모아서 일기 초안 써 주고, 한 줄 소감 물어봐 줘"</code>. 정해진 시각이 되면 피클이 먼저 그날의 초안을 내밀고, 소감을 한 줄 물어봅니다.</li>
+        <li><strong>달력형 일기장 미니앱</strong> — <code>"내 일정이랑 우리가 한 일, 하루 일기를 달력으로 보는 미니앱 만들어 줘"</code>. 쓴 날은 달력에 차곡차곡 쌓여서 지난날을 한눈에 돌아볼 수 있습니다.</li>
+        <li><strong>한 마디만 보태기</strong> — 밤에 피클이 물어보면 <code>"피곤했는데 뿌듯했음"</code>처럼 한 줄만 답해도 그날 일기가 완성됩니다.</li>
+      </ul>
+
+      <h2>핵심 팁</h2>
+      <ul>
+        <li><strong>80%는 피클이, 20%는 내 한 마디</strong> — 백지를 처음부터 채울 필요 없이 피클이 오늘의 기록을 먼저 모아 두고, 나는 거기에 한 마디만 얹으면 됩니다. 시작이 가벼워서 작심삼일로 끝나지 않습니다.</li>
+        <li><strong>하루를 되짚는 습관</strong> — 매일 그날을 돌아보며 한 줄씩 남기는 것만으로도 기억을 챙기는 데 도움이 됩니다.</li>
+        <li><strong>시각은 내 리듬에 맞게</strong> — 꼭 밤 10시가 아니어도 좋습니다. 하루를 정리하기 편한 시간으로 바꿔 말하면 됩니다.</li>
+      </ul>
+
+      <div class="callout"><p>오늘 해 볼 일: 잠들기 전에 <code>"오늘 나눈 이야기랑 일정 모아서 일기 초안 써 줘"</code> 한 줄을 보내고, 소감 한 마디만 보태 보세요.</p></div>
+    </div>
+
+    <nav class="post-nav">
+      <a class="btn" href="../index.html">← 글 목록으로</a>
+      <a class="btn primary" href="../posts/2026-12-30-numbers-to-charts.html">숫자만 던져 주면 그래프·차트도 척척 →</a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>민가이버의 피클 실전 팁 노트 · 2026년 12월 31일 발행</p>
+    <p>피클(AI 비서)을 직접 써 보며 남긴 기록입니다. 개인정보는 담지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+
+</body>
+</html>

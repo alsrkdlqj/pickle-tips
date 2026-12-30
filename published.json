@@ -41,6 +41,20 @@
   },
   "published": [
     {
+      "no": 18,
+      "tipId": "m_1796917856770",
+      "date": "2026-12-31",
+      "slug": "diary-with-pickle",
+      "title": "작심삼일이던 일기를 피클과 같이 쓰기",
+      "subtitle": "오늘 한 이야기·일정으로 피클이 먼저 초안을 잡아 둡니다",
+      "category": "일상",
+      "summary": "백지를 채우는 대신, 피클이 모아 둔 하루에 한 마디만 얹으면 일기가 됩니다.",
+      "tags": [],
+      "keywords": "",
+      "path": "posts/2026-12-31-diary-with-pickle.html",
+      "url": "https://alsrkdlqj.github.io/pickle-tips/posts/2026-12-31-diary-with-pickle.html"
+    },
+    {
       "no": 17,
       "tipId": "m_1796916889049",
       "date": "2026-12-30",
@@ -303,15 +317,6 @@
     }
   ],
   "queue": [
-    {
-      "tipId": "m_1796917856770",
-      "slug": "diary-with-pickle",
-      "title": "작심삼일이던 일기를 피클과 같이 쓰기",
-      "subtitle": "오늘 한 이야기·일정으로 피클이 먼저 초안을 잡아 둡니다",
-      "category": "일상",
-      "summary": "백지를 채우는 대신, 피클이 모아 둔 하루에 한 마디만 얹으면 일기가 됩니다.",
-      "notes": "가벼운 농담 표현은 순하게 다듬는다."
-    },
     {
       "tipId": "m_1796916777944",
       "slug": "family-trip-app",

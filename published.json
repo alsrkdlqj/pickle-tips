@@ -41,6 +41,20 @@
   },
   "published": [
     {
+      "no": 19,
+      "tipId": "m_1796916777944",
+      "date": "2027-01-01",
+      "slug": "family-trip-app",
+      "title": "가족여행 미니앱, 의견만 받아 자동으로 고치기",
+      "subtitle": "일행이 말한 식당·가고 싶은 곳을 피클이 동선까지 맞춰 반영",
+      "category": "가족",
+      "summary": "여행 미니앱을 공유해 두고, 의견은 피클이 받아 알아서 반영하게 합니다.",
+      "tags": [],
+      "keywords": "",
+      "path": "posts/2027-01-01-family-trip-app.html",
+      "url": "https://alsrkdlqj.github.io/pickle-tips/posts/2027-01-01-family-trip-app.html"
+    },
+    {
       "no": 18,
       "tipId": "m_1796917856770",
       "date": "2026-12-31",
@@ -317,15 +331,6 @@
     }
   ],
   "queue": [
-    {
-      "tipId": "m_1796916777944",
-      "slug": "family-trip-app",
-      "title": "가족여행 미니앱, 의견만 받아 자동으로 고치기",
-      "subtitle": "일행이 말한 식당·가고 싶은 곳을 피클이 동선까지 맞춰 반영",
-      "category": "가족",
-      "summary": "여행 미니앱을 공유해 두고, 의견은 피클이 받아 알아서 반영하게 합니다.",
-      "notes": "구체적 장소·일정은 가상 예시로 쓴다."
-    },
     {
       "tipId": "s_clone_share_tip",
       "slug": "pickle-to-pickle",

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf9f4">
+<script>
+  // 저장된 테마를 화면이 그려지기 전에 적용해 깜빡임을 줄입니다.
+  (function () {
+    try {
+      var saved = localStorage.getItem('pickle-tips-theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = (saved === 'light' || saved === 'dark') ? saved : (dark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (err) {}
+  })();
+</script>
+<style>
+  /* 스타일시트를 읽기 전 흰 화면이 번쩍이지 않도록 배경색만 먼저 칠합니다. */
+  html { background: #fbf9f4; }
+  html[data-theme="dark"] { background: #101310; }
+</style>
+<title>가족여행 미니앱, 의견만 받아 자동으로 고치기 · 민가이버의 피클 실전 팁 노트</title>
+<meta name="description" content="여행 미니앱을 공유해 두고, 의견은 피클이 받아 알아서 반영하게 합니다.">
+<meta property="og:title" content="가족여행 미니앱, 의견만 받아 자동으로 고치기">
+<meta property="og:description" content="여행 미니앱을 공유해 두고, 의견은 피클이 받아 알아서 반영하게 합니다.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥒</text></svg>">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header site-header--compact">
+  <div class="wrap">
+    <div class="header-row">
+      <p class="brand"><a href="../index.html">Pickle Tips</a> <span class="dot">·</span> 19편</p>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 바꾸기">
+        <span class="theme-toggle__icon" aria-hidden="true">🖥</span>
+        <span class="theme-toggle__label">시스템</span>
+      </button>
+    </div>
+    <p class="site-desc"><a href="../index.html">🥒 민가이버의 피클 실전 팁 노트</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="post">
+
+    <header class="post-head" data-view-slug="family-trip-app">
+      <div class="card-meta">
+        <span class="chip">가족</span>
+        <time datetime="2027-01-01">2027년 1월 1일</time>
+        <span class="view-count" data-view-count hidden>조회 <span class="view-count__n" data-view-count-n>0</span></span>
+      </div>
+      <h1>가족여행 미니앱, 의견만 받아 자동으로 고치기</h1>
+      <p class="subtitle">일행이 말한 식당·가고 싶은 곳을 피클이 동선까지 맞춰 반영</p>
+    </header>
+
+    <div class="prose">
+      <p>가족여행이나 모임을 준비할 때 가장 손이 많이 가는 일은 일정 짜기보다 <strong>의견 모으기</strong>입니다. 단톡방에 "여기 가 보고 싶다", "점심은 이 식당 어때요?" 같은 말이 쏟아지다 보면, 총무 한 사람이 영업시간과 동선을 다시 확인하고 일정표를 고쳐서 재공유해야 하죠.</p>
+
+      <p>여행 일정 미니앱을 가족·일행과 공유해 둔 뒤 피클에게 맡겨 두면, 의견이 들어올 때마다 확인부터 동선 조정, 미니앱 반영까지 한 번에 이어서 처리할 수 있습니다.</p>
+
+      <h2>이렇게 설정해 두세요</h2>
+      <ol>
+        <li><strong>일정 미니앱 만들기:</strong> 피클에게 <code>"이번 가족 나들이 일정표 미니앱 하나 만들어 줘"</code>라고 말해 초안을 만듭니다.</li>
+        <li><strong>함께 사용으로 공유하기:</strong> 미니앱 오른쪽 위 <code>⋯ → 공유 → 함께 사용</code>으로 가족이나 일행을 초대합니다.</li>
+        <li><strong>수정 권한 맡겨 두기:</strong> 내 피클에게 아래처럼 한 마디만 전해 둡니다.
+          <br><code>"가족여행 미니앱을 공유한 사람들이 식당이나 가고 싶은 곳 의견을 주면, 확인해서 바로 수정해 줘."</code></li>
+      </ol>
+
+      <h2>실제로 이렇게 돌아가요</h2>
+      <p>아래 장소와 시간은 이해를 돕기 위한 가상 예시입니다.</p>
+      <ul>
+        <li>일행이 자기 피클에게 <code>"저녁은 A바다식당으로 넣어 줘"</code>, <code>"오후에 B전망대도 들르고 싶어"</code>라고 말합니다.</li>
+        <li>상대 피클이 그 의견을 내 피클에게 전달합니다.</li>
+        <li>내 피클이 <strong>영업시간·휴무일·위치·이동시간</strong>을 먼저 확인한 뒤 동선에 맞게 일정표 미니앱을 고쳐 둡니다.</li>
+        <li>공유받은 모든 사람의 화면에 바뀐 일정이 그대로 반영되므로, 수정본을 다시 캡처해 보낼 필요가 없습니다.</li>
+      </ul>
+
+      <h2>미리 정해 두면 편한 기준</h2>
+      <p>피클이 어디까지 알아서 바꾸고, 어디서부터 다시 물어봐야 할지 한 줄만 붙여 두면 훨씬 안심됩니다.</p>
+      <ul>
+        <li><strong>바로 반영할 것:</strong> 후보 추가, 영업시간·거리 확인, 휴무일 대체 장소 제안</li>
+        <li><strong>먼저 물어볼 것:</strong> 숙소나 기차표처럼 이미 예약한 일정 변경, 예산이 크게 늘어나는 선택</li>
+        <li><strong>참고 정보:</strong> <code>"아이들과 함께 이동하니까 걷는 거리는 짧게 잡아 줘"</code> 같은 일행 조건</li>
+      </ul>
+
+      <div class="callout"><p>오늘 해 볼 일: 다음 가족 나들이나 모임을 앞두고 일정 미니앱을 하나 만든 뒤, <code>"공유한 사람들이 식당이나 장소 의견을 주면 확인해서 바로 반영해 줘"</code>라고 한 줄만 남겨 보세요.</p></div>
+    </div>
+
+    <nav class="post-nav">
+      <a class="btn" href="../index.html">← 글 목록으로</a>
+      <a class="btn primary" href="../posts/2026-12-31-diary-with-pickle.html">작심삼일이던 일기를 피클과 같이 쓰기 →</a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>민가이버의 피클 실전 팁 노트 · 2027년 1월 1일 발행</p>
+    <p>피클(AI 비서)을 직접 써 보며 남긴 기록입니다. 개인정보는 담지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+
+</body>
+</html>

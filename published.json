@@ -41,6 +41,20 @@
   },
   "published": [
     {
+      "no": 20,
+      "tipId": "s_clone_share_tip",
+      "date": "2027-01-02",
+      "slug": "pickle-to-pickle",
+      "title": "지인 피클끼리 일정 조율하고 미니앱 주고받기",
+      "subtitle": "내가 안 묻고 피클끼리 먼저 맞추기",
+      "category": "가족·지인",
+      "summary": "카톡·전화를 돌리지 않아도 피클끼리 일정과 의견을 맞춥니다.",
+      "tags": [],
+      "keywords": "",
+      "path": "posts/2027-01-02-pickle-to-pickle.html",
+      "url": "https://alsrkdlqj.github.io/pickle-tips/posts/2027-01-02-pickle-to-pickle.html"
+    },
+    {
       "no": 19,
       "tipId": "m_1796916777944",
       "date": "2027-01-01",
@@ -331,15 +345,6 @@
     }
   ],
   "queue": [
-    {
-      "tipId": "s_clone_share_tip",
-      "slug": "pickle-to-pickle",
-      "title": "지인 피클끼리 일정 조율하고 미니앱 주고받기",
-      "subtitle": "내가 안 묻고 피클끼리 먼저 맞추기",
-      "category": "가족·지인",
-      "summary": "카톡·전화를 돌리지 않아도 피클끼리 일정과 의견을 맞춥니다.",
-      "notes": "지인 실명·핸들은 쓰지 않고 \"OO님\"으로만 쓴다."
-    },
     {
       "tipId": "m_1796915869587",
       "slug": "family-privacy-and-memo",

@@ -41,6 +41,20 @@
   },
   "published": [
     {
+      "no": 21,
+      "tipId": "m_1796915869587",
+      "date": "2027-01-03",
+      "slug": "family-privacy-and-memo",
+      "title": "부모님·가족 피클과 공개 설정·메모로 연결하기",
+      "subtitle": "전부 공유하지 않아도, 필요한 항목만 열어서 안부까지",
+      "category": "가족",
+      "summary": "공개 수준은 낮게 두고 메모로 필요한 부분만 열어 두는 방식이 가장 안전합니다.",
+      "tags": [],
+      "keywords": "",
+      "path": "posts/2027-01-03-family-privacy-and-memo.html",
+      "url": "https://alsrkdlqj.github.io/pickle-tips/posts/2027-01-03-family-privacy-and-memo.html"
+    },
+    {
       "no": 20,
       "tipId": "s_clone_share_tip",
       "date": "2027-01-02",
@@ -345,15 +359,6 @@
     }
   ],
   "queue": [
-    {
-      "tipId": "m_1796915869587",
-      "slug": "family-privacy-and-memo",
-      "title": "부모님·가족 피클과 공개 설정·메모로 연결하기",
-      "subtitle": "전부 공유하지 않아도, 필요한 항목만 열어서 안부까지",
-      "category": "가족",
-      "summary": "공개 수준은 낮게 두고 메모로 필요한 부분만 열어 두는 방식이 가장 안전합니다.",
-      "notes": "가족 관계·나이·건강 상태 같은 구체 정보는 넣지 않는다."
-    },
     {
       "tipId": "s_privacy_cleanup_tip",
       "slug": "clean-up-private-files",

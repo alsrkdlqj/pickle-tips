@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf9f4">
+<script>
+  // 저장된 테마를 화면이 그려지기 전에 적용해 깜빡임을 줄입니다.
+  (function () {
+    try {
+      var saved = localStorage.getItem('pickle-tips-theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = (saved === 'light' || saved === 'dark') ? saved : (dark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (err) {}
+  })();
+</script>
+<style>
+  /* 스타일시트를 읽기 전 흰 화면이 번쩍이지 않도록 배경색만 먼저 칠합니다. */
+  html { background: #fbf9f4; }
+  html[data-theme="dark"] { background: #101310; }
+</style>
+<title>부모님·가족 피클과 공개 설정·메모로 연결하기 · 민가이버의 피클 실전 팁 노트</title>
+<meta name="description" content="공개 수준은 낮게 두고 메모로 필요한 부분만 열어 두는 방식이 가장 안전합니다.">
+<meta property="og:title" content="부모님·가족 피클과 공개 설정·메모로 연결하기">
+<meta property="og:description" content="공개 수준은 낮게 두고 메모로 필요한 부분만 열어 두는 방식이 가장 안전합니다.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥒</text></svg>">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header site-header--compact">
+  <div class="wrap">
+    <div class="header-row">
+      <p class="brand"><a href="../index.html">Pickle Tips</a> <span class="dot">·</span> 21편</p>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="테마 바꾸기">
+        <span class="theme-toggle__icon" aria-hidden="true">🖥</span>
+        <span class="theme-toggle__label">시스템</span>
+      </button>
+    </div>
+    <p class="site-desc"><a href="../index.html">🥒 민가이버의 피클 실전 팁 노트</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="post">
+
+    <header class="post-head" data-view-slug="family-privacy-and-memo">
+      <div class="card-meta">
+        <span class="chip">가족</span>
+        <time datetime="2027-01-03">2027년 1월 3일</time>
+        <span class="view-count" data-view-count hidden>조회 <span class="view-count__n" data-view-count-n>0</span></span>
+      </div>
+      <h1>부모님·가족 피클과 공개 설정·메모로 연결하기</h1>
+      <p class="subtitle">전부 공유하지 않아도, 필요한 항목만 열어서 안부까지</p>
+    </header>
+
+    <div class="prose">
+      <p>가족끼리 피클을 함께 쓰기 시작하면 가장 먼저 고민되는 것이 공개 범위입니다. 매번 안부나 일정을 직접 묻자니 번거롭고, 그렇다고 모든 정보를 한꺼번에 열어 두자니 부담스럽죠.</p>
+
+      <p>이럴 때는 피클 앱의 <strong>공개 설정</strong>과 <strong>메모</strong>를 함께 맞춰 두면 됩니다. 전부를 열지 않아도 필요한 소식만 정확하게 이어지도록 정리할 수 있습니다.</p>
+
+      <h2>한 줄 소개</h2>
+
+      <p>상대방 연락처에서 공개 수준을 먼저 정하고, 메모에 공유할 범위를 짧게 적어 두면 매번 확인하지 않아도 안부·일정·여행 소식을 자연스럽게 주고받을 수 있어요.</p>
+
+      <h2>이렇게 써 보세요</h2>
+
+      <ol>
+        <li>피클 앱 <code>연락처</code>에서 해당 가족을 선택합니다.</li>
+        <li><code>공개 수준</code>에서 원하는 단계(예: 지인, 친한 친구, 가족 등)를 고릅니다.</li>
+        <li>전부를 열기 부담스럽다면 공개 수준은 낮게 두고, 메모에 필요한 내용만 적어 둡니다.</li>
+      </ol>
+
+      <p>설정 화면이 바로 떠오르지 않을 때는 말로 먼저 불러도 됩니다.</p>
+
+      <ul>
+        <li><code>"OO 공개 범위 바꿀 수 있는 설정 화면 띄워 줘"</code></li>
+        <li><code>"OO한테는 내가 부탁한 메모장 이야기만 전하고 다른 건 말하지 마"</code></li>
+        <li><code>"OO 쪽에서 안부나 일정 확인을 물어보면 잘 챙겨서 알려주고, 출장 소식도 전해 줘."</code></li>
+      </ul>
+
+      <h2>실전 활용 예시</h2>
+
+      <ul>
+        <li><strong>안부·브리핑 연동</strong>: 미리 설정해 두면 출장이 있는 날 어르신 피클이 아침 브리핑에서 <code>"오늘 가족분이 출장 일정이 있답니다"</code>처럼 자연스럽게 함께 챙겨 드립니다.</li>
+        <li><strong>간단한 일정 전달</strong>: <code>"OO 요즘 잘 지내시는지 여쭤봐 줘"</code>, <code>"내일 모임 시간 전해 줘"</code> 같은 전달도 피클끼리 바로 오갑니다.</li>
+      </ul>
+
+      <h2>막혀 있는 안전선</h2>
+
+      <p>공개 수준을 열어 두더라도 피클이 임의로 넘지 못하는 선은 분명하게 나뉘어 있습니다.</p>
+
+      <ul>
+        <li><strong>결제·삭제·외부 발송</strong>처럼 되돌리기 어려운 실행은 본인 확인 없이 대신하지 않습니다.</li>
+        <li><strong>비밀번호·인증번호·카드번호·신분증 번호</strong> 등 '절대 공유하지 않을 정보'는 어떤 설정에서도 절대 넘기지 않습니다.</li>
+      </ul>
+
+      <h2>핵심 팁</h2>
+
+      <p>가장 안전하고 깔끔한 방법은 <strong>공개 수준은 낮춰 두고, 메모로 필요한 부분만 열어 두는 것</strong>입니다. 처음에는 안부나 일정처럼 가벼운 항목만 열어 두고, 쓰면서 필요할 때 조금씩 넓혀 가 보세요.</p>
+
+      <div class="callout"><p>오늘 해 볼 일: 자주 안부를 주고받는 가족 한 분의 연락처를 열어, 공개 수준을 확인하고 필요한 메모 한 줄만 남겨 보세요.</p></div>
+    </div>
+
+    <nav class="post-nav">
+      <a class="btn" href="../index.html">← 글 목록으로</a>
+      <a class="btn primary" href="../posts/2027-01-02-pickle-to-pickle.html">지인 피클끼리 일정 조율하고 미니앱 주고받기 →</a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>민가이버의 피클 실전 팁 노트 · 2027년 1월 3일 발행</p>
+    <p>피클(AI 비서)을 직접 써 보며 남긴 기록입니다. 개인정보는 담지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js" defer></script>
+
+</body>
+</html>
